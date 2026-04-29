@@ -1,0 +1,13 @@
+node_modules/
+*.webm
+package-lock.json
+auto scroll/
+record.mjs
+petshop/
+clinic/
+feeds/
+shampoo/
+wedding/
+1.png
+2.png
+3.png

@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vergil Creative — Web Designer & Wedding Invitation Specialist</title>
+<meta name="description" content="Studio desain digital di Surabaya. Custom website dan undangan pernikahan online dengan standar profesional. Mulai Rp 500.000." />
+<meta name="keywords" content="jasa website Surabaya, web designer Surabaya, undangan digital Surabaya, pembuatan website" />
+<meta property="og:title" content="Vergil Creative — Crafted in Surabaya." />
+<meta property="og:description" content="Custom website dan undangan pernikahan digital. Bayar setelah selesai." />
+<meta property="og:type" content="website" />
+
+<!-- Preload font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --vc-blue: #2D3FBF;
+    --vc-green: #34A853;
+    --vc-yellow: #FBBC04;
+    --bg: #FFFFFF;
+    --bg-alt: #FAFAFA;
+    --bg-dark: #000000;
+    --text: #1d1d1f;
+    --text-secondary: #86868b;
+    --border: #d2d2d7;
+  }
+
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    letter-spacing: -0.011em;
+  }
+
+  /* Apple-style display type */
+  .display-1 {
+    font-size: clamp(48px, 9vw, 128px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  .display-2 {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .display-3 {
+    font-size: clamp(32px, 4.5vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .display-4 {
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .eyebrow {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  /* Apple-style nav */
+  .nav-blur {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  .nav-blur-dark {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  /* Apple CTA buttons */
+  .btn-primary {
+    background: var(--vc-blue);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 980px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-primary:hover { background: #1f2da0; transform: translateY(-1px); }
+
+  .btn-secondary {
+    color: var(--vc-blue);
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .btn-secondary:hover { text-decoration: underline; }
+  .btn-secondary .arrow { transition: transform 0.2s; }
+  .btn-secondary:hover .arrow { transform: translateX(2px); }
+
+  .btn-light {
+    background: #fff;
+    color: var(--vc-blue);
+    padding: 12px 22px;
+    border-radius: 980px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-light:hover { background: #f5f5f7; transform: translateY(-1px); }
+
+  /* Logo Vergil Creative — VC monogram with 3 colors */
+  .vc-logo {
+    display: inline-flex;
+    align-items: baseline;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-size: 22px;
+  }
+  .vc-logo .v { color: var(--vc-blue); }
+  .vc-logo .c { color: var(--vc-green); }
+  .vc-logo .dot { color: var(--vc-yellow); }
+
+  .vc-logo-light .v { color: #5b6df0; }
+  .vc-logo-light .c { color: #4dd16b; }
+  .vc-logo-light .dot { color: #fbbc04; }
+
+  /* Animated gradient for accent moments */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--vc-blue) 0%, var(--vc-green) 50%, var(--vc-yellow) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Tag chips */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 980px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .tag-blue { background: rgba(45, 63, 191, 0.08); color: var(--vc-blue); }
+  .tag-green { background: rgba(52, 168, 83, 0.1); color: #1e7a36; }
+  .tag-yellow { background: rgba(251, 188, 4, 0.15); color: #8c6700; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Portfolio showcase sections */
+  .showcase-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 22px 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Showcase backgrounds — each project's signature color */
+  .bg-petshop { background: #f4ede0; color: #1a1a1a; }
+  .bg-dental { background: #ebe8e0; color: #1a1a1a; }
+  .bg-gatto { background: #f5efe1; color: #1a1a1a; }
+  .bg-wedding {
+    background: linear-gradient(135deg, #1a0d14 0%, #2d1820 50%, #1a0d14 100%);
+    color: #fff;
+  }
+
+  /* Pricing card */
+  .price-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+  .price-card.featured {
+    background: #000;
+    color: #fff;
+    border: none;
+  }
+  .price-card.featured .check { color: var(--vc-yellow); }
+
+  /* Process step number */
+  .step-number {
+    font-size: clamp(80px, 14vw, 200px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    background: linear-gradient(180deg, currentColor 0%, transparent 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.9;
+  }
+
+  /* FAQ accordion */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-question {
+    padding: 24px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--vc-blue); }
+  .faq-icon {
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+  .faq-item.active .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+    padding-bottom: 24px;
+  }
+
+  /* Floating WA */
+  .floating-wa {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 60;
+    background: #25D366;
+    color: #fff;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+    transition: all 0.2s;
+  }
+  .floating-wa:hover { transform: scale(1.06); }
+
+  /* Logo loader */
+  .loader {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  .loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin: 0 4px;
+    animation: pulse 1.4s infinite ease-in-out;
+  }
+  .loader-dot:nth-child(1) { background: var(--vc-blue); animation-delay: 0s; }
+  .loader-dot:nth-child(2) { background: var(--vc-green); animation-delay: 0.2s; }
+  .loader-dot:nth-child(3) { background: var(--vc-yellow); animation-delay: 0.4s; }
+  @keyframes pulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    animation: scroll 40s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* === MOCKUP FRAMES === */
+  .mockup-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    background: rgba(0, 0, 0, 0.04);
+  }
+  .bg-wedding .mockup-frame { background: rgba(255, 255, 255, 0.04); }
+
+  .mockup-frame:hover { transform: translateY(-8px) scale(1.01); }
+
+  /* Desktop — tinggi terkontrol, gambar penuh dari atas (tidak terpotong) */
+  .mockup-frame--desktop { height: 260px; }
+  @media (min-width: 640px) { .mockup-frame--desktop { height: 360px; } }
+  @media (min-width: 768px) { .mockup-frame--desktop { height: 460px; } }
+  @media (min-width: 1024px) { .mockup-frame--desktop { height: 560px; } }
+
+  .mockup-frame--desktop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  /* Mobile — tinggi gambar di-sync ke desktop via JS, frame mengikuti */
+  .mockup-frame--mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .mockup-frame--mobile img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    border-radius: 24px;
+  }
+
+  /* Logo image styles */
+  .logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .logo-img-footer { height: 56px; }
+
+  /* Number tabular */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Mobile menu */
+  .mobile-menu {
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mobile-menu.open { transform: translateY(0); }
+
+  /* Custom shape divider */
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Hide scrollbar in marquee */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  @media (max-width: 768px) {
+    .showcase-section { padding-top: 60px; min-height: auto; padding-bottom: 60px; }
+  }
+</style>
+</head>
+<body class="bg-white">
+
+<!-- ============= LOADER ============= -->
+<div class="loader" id="loader">
+  <div class="loader-dot"></div>
+  <div class="loader-dot"></div>
+  <div class="loader-dot"></div>
+</div>
+
+<!-- ============= NAV ============= -->
+<nav class="nav-blur fixed top-0 inset-x-0 z-50 border-b border-black/5">
+  <div class="max-w-[980px] mx-auto px-4 h-12 flex items-center justify-between">
+    <a href="#top" class="flex items-center" aria-label="Vergil Creative">
+      <img data-img="assets/logo.png.png" alt="Vergil Creative" class="logo-img" />
+      <span class="vc-logo img-fallback" style="display:none;">
+        <span class="v">V</span><span class="c">C</span><span class="dot">.</span>
+      </span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-[12px] text-[#1d1d1f]/85">
+      <a href="#layanan" class="hover:text-black transition">Layanan</a>
+      <a href="#portfolio" class="hover:text-black transition">Portfolio</a>
+      <a href="#pricing" class="hover:text-black transition">Pricing</a>
+      <a href="#proses" class="hover:text-black transition">Proses</a>
+      <a href="#faq" class="hover:text-black transition">FAQ</a>
+      <a href="#kontak" class="hover:text-black transition">Kontak</a>
+    </div>
+    <a href="https://wa.me/6289506621424" target="_blank" class="hidden md:inline-flex text-[12px] text-[#1d1d1f]/85 hover:text-black transition items-center gap-1">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.7-1.5-3.8-3.4-.3-.5.3-.4.8-1.4.1-.2.1-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.7-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2 1.8.7 2.5.8 3.4.6.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.3-.4-.4z"/><path d="M20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4h.1c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.3-6.2-3.4-8.3zm-8.4 18.3c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.5-1.5-3.3-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9-.1 5.4-4.5 9.7-9.9 9.7z"/></svg>
+      Chat
+    </a>
+    <button id="menuToggle" class="md:hidden p-2 -mr-2" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu md:hidden absolute top-12 inset-x-0 nav-blur border-b border-black/5">
+    <div class="px-6 py-6 flex flex-col gap-5 text-base">
+      <a href="#layanan" class="menu-link">Layanan</a>
+      <a href="#portfolio" class="menu-link">Portfolio</a>
+      <a href="#pricing" class="menu-link">Pricing</a>
+      <a href="#proses" class="menu-link">Proses</a>
+      <a href="#faq" class="menu-link">FAQ</a>
+      <a href="#kontak" class="menu-link">Kontak</a>
+      <a href="https://wa.me/6289506621424" target="_blank" class="btn-primary mt-2 w-fit">Chat WhatsApp →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============= HERO ============= -->
+<section id="top" class="pt-24 pb-12 md:pt-28 md:pb-20 text-center px-5 relative overflow-hidden">
+  <!-- subtle grid background -->
+  <div class="absolute inset-0 grid-pattern opacity-40 pointer-events-none"></div>
+
+  <div class="relative max-w-[980px] mx-auto">
+    <p class="eyebrow text-[#86868b] mb-4 reveal">Web Designer · Surabaya · Sejak 2026</p>
+    <h1 class="display-1 mb-6 reveal" style="transition-delay:.1s;">
+      Vergil Creative.<br/>
+      <span class="text-gradient">Crafted in Surabaya.</span>
+    </h1>
+    <p class="text-xl md:text-2xl text-[#1d1d1f] max-w-[680px] mx-auto mb-3 reveal" style="transition-delay:.2s;">
+      Custom website dan undangan pernikahan digital,
+      dirancang personal — bukan template.
+    </p>
+    <p class="text-base text-[#86868b] mb-10 reveal" style="transition-delay:.3s;">
+      Mulai dari Rp 500.000 · Bayar setelah selesai.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 reveal" style="transition-delay:.4s;">
+      <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20ingin%20konsultasi" target="_blank" class="btn-primary">
+        Konsultasi Gratis
+      </a>
+      <a href="#portfolio" class="btn-secondary">
+        Lihat Portfolio <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <!-- Trust mini bar -->
+    <div class="mt-16 flex flex-wrap justify-center items-center gap-x-10 gap-y-3 text-[13px] text-[#86868b] reveal" style="transition-delay:.5s;">
+      <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg> 4+ Project Selesai</span>
+      <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg> 3-7 Hari Pengerjaan</span>
+      <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-9-9c2.5 0 4.8 1 6.5 2.6"/><path d="M22 4l-10 10-3-3"/></svg> 3x Free Revisi</span>
+      <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg> Bayar Setelah Selesai</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============= MARQUEE BRANDS ============= -->
+<section class="py-8 border-y border-black/5 bg-[#FAFAFA] overflow-hidden">
+  <div class="marquee-track">
+    <div class="flex items-center gap-16 px-8 text-sm font-medium text-[#86868b] whitespace-nowrap">
+      <span>★ Star Petshop</span>
+      <span>·</span>
+      <span>Surabaya Dental</span>
+      <span>·</span>
+      <span>Gatto Fresco</span>
+      <span>·</span>
+      <span>Charles & Alexandra</span>
+      <span>·</span>
+      <span>Untukmu Berikutnya?</span>
+      <span>·</span>
+      <span>★ Star Petshop</span>
+      <span>·</span>
+      <span>Surabaya Dental</span>
+      <span>·</span>
+      <span>Gatto Fresco</span>
+      <span>·</span>
+      <span>Charles & Alexandra</span>
+      <span>·</span>
+      <span>Untukmu Berikutnya?</span>
+      <span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ABOUT / VALUE ============= -->
+<section class="py-24 md:py-36 px-5">
+  <div class="max-w-[980px] mx-auto text-center">
+    <p class="eyebrow text-[#86868b] mb-4 reveal">Tentang Kami</p>
+    <h2 class="display-2 mb-8 reveal" style="transition-delay:.1s;">
+      Studio kreatif muda<br/>dengan standar profesional.
+    </h2>
+    <p class="text-xl md:text-2xl text-[#1d1d1f]/80 max-w-[720px] mx-auto leading-snug reveal" style="transition-delay:.2s;">
+      Kami percaya setiap brand dan setiap pasangan punya cerita unik
+      yang layak diwujudkan secara digital — bukan dengan template generik.
+    </p>
+
+    <!-- Stats -->
+    <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 reveal" style="transition-delay:.3s;">
+      <div>
+        <div class="display-4 tabular text-[#1d1d1f]">4+</div>
+        <p class="text-sm text-[#86868b] mt-1">Project Selesai</p>
+      </div>
+      <div>
+        <div class="display-4 tabular text-[#1d1d1f]">4</div>
+        <p class="text-sm text-[#86868b] mt-1">Industri Berbeda</p>
+      </div>
+      <div>
+        <div class="display-4 tabular text-[#1d1d1f]">3-7</div>
+        <p class="text-sm text-[#86868b] mt-1">Hari Pengerjaan</p>
+      </div>
+      <div>
+        <div class="display-4 tabular text-[#1d1d1f]">100%</div>
+        <p class="text-sm text-[#86868b] mt-1">Custom Design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= LAYANAN ============= -->
+<section id="layanan" class="py-20 md:py-28 px-5 bg-[#FAFAFA]">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-16">
+      <p class="eyebrow text-[#86868b] mb-4 reveal">Layanan</p>
+      <h2 class="display-3 reveal" style="transition-delay:.1s;">
+        Dua hal yang kami kerjakan dengan sangat baik.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <!-- Card 1 — Website Business -->
+      <div class="bg-white rounded-3xl p-10 md:p-14 reveal overflow-hidden relative group" style="transition-delay:.1s;">
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[var(--vc-blue)] opacity-[0.04] group-hover:opacity-[0.08] transition-opacity"></div>
+        <span class="tag tag-blue mb-6">Website Business</span>
+        <h3 class="display-3 mb-4">
+          Website yang<br/>menjual.
+        </h3>
+        <p class="text-[#86868b] text-base md:text-lg mb-8 leading-relaxed">
+          Company profile, landing page, atau online store yang profesional
+          dan mobile-friendly — dirancang untuk meningkatkan kredibilitas dan
+          konversi bisnis kamu.
+        </p>
+        <ul class="space-y-2 mb-8 text-[15px]">
+          <li class="flex gap-2"><span class="text-[var(--vc-blue)]">✓</span> Custom design sesuai brand</li>
+          <li class="flex gap-2"><span class="text-[var(--vc-blue)]">✓</span> Responsive desktop & mobile</li>
+          <li class="flex gap-2"><span class="text-[var(--vc-blue)]">✓</span> SEO-ready & fast loading</li>
+          <li class="flex gap-2"><span class="text-[var(--vc-blue)]">✓</span> Free maintenance 1 bulan</li>
+        </ul>
+        <a href="#pricing" class="btn-secondary">Lihat paket <span class="arrow">→</span></a>
+      </div>
+
+      <!-- Card 2 — Wedding Invitation -->
+      <div class="bg-white rounded-3xl p-10 md:p-14 reveal overflow-hidden relative group" style="transition-delay:.2s;">
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[var(--vc-green)] opacity-[0.05] group-hover:opacity-[0.1] transition-opacity"></div>
+        <span class="tag tag-green mb-6">Wedding Invitation</span>
+        <h3 class="display-3 mb-4">
+          Undangan yang<br/>diingat tamu.
+        </h3>
+        <p class="text-[#86868b] text-base md:text-lg mb-8 leading-relaxed">
+          Undangan online elegan dan unik yang bikin tamu terkesan
+          sebelum hari H. Mudah dibagikan via WhatsApp, hemat budget cetak,
+          dan ramah lingkungan.
+        </p>
+        <ul class="space-y-2 mb-8 text-[15px]">
+          <li class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Custom tema sesuai konsep wedding</li>
+          <li class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> RSVP, Galeri, Live Streaming, Gift</li>
+          <li class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Background music & countdown</li>
+          <li class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Free hosting 1 tahun</li>
+        </ul>
+        <a href="#pricing" class="btn-secondary">Lihat tema <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- Service 3 — small inline -->
+    <div class="mt-5 bg-white rounded-3xl p-8 md:p-10 reveal flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden" style="transition-delay:.3s;">
+      <div class="absolute top-0 right-0 w-40 h-40 rounded-full bg-[var(--vc-yellow)] opacity-[0.08] -translate-y-1/2 translate-x-1/4"></div>
+      <div class="flex-1 relative">
+        <span class="tag tag-yellow mb-3">Redesign & Maintenance</span>
+        <h3 class="display-4 mb-2">Punya website lama? Kami upgrade.</h3>
+        <p class="text-[#86868b]">Audit, redesign UI/UX, optimasi speed & SEO supaya kembali kompetitif.</p>
+      </div>
+      <a href="https://wa.me/6289506621424" target="_blank" class="btn-secondary whitespace-nowrap">Konsultasi Gratis <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PORTFOLIO INTRO ============= -->
+<section id="portfolio" class="pt-28 pb-12 px-5 text-center">
+  <div class="max-w-[980px] mx-auto">
+    <p class="eyebrow text-[#86868b] mb-4 reveal">Portfolio</p>
+    <h2 class="display-2 mb-6 reveal" style="transition-delay:.1s;">
+      Karya yang berbicara<br/>untuk dirinya sendiri.
+    </h2>
+    <p class="text-lg text-[#86868b] max-w-[600px] mx-auto reveal" style="transition-delay:.2s;">
+      Empat brand. Empat industri. Satu standar — custom design, no template.
+    </p>
+  </div>
+</section>
+
+<!-- ============= SHOWCASE 1 — STAR PETSHOP ============= -->
+<section class="showcase-section bg-petshop">
+  <div class="max-w-[980px] w-full text-center mb-12">
+    <span class="tag tag-blue mb-4 reveal">★ Web · E-commerce</span>
+    <h3 class="display-2 mb-4 reveal" style="transition-delay:.1s;">Star Petshop.</h3>
+    <p class="text-lg md:text-xl text-[#1a1a1a]/70 max-w-[600px] mx-auto reveal" style="transition-delay:.2s;">
+      Toko milik dokter hewan dengan editorial vibe — bold serif type,
+      hangat seperti rumah anabul itu sendiri.
+    </p>
+  </div>
+  <div class="max-w-[1100px] w-full reveal" style="transition-delay:.3s;">
+    <div class="grid md:grid-cols-[1.7fr_1fr] gap-4 md:gap-6 items-stretch">
+      <div class="mockup-frame mockup-frame--desktop">
+        <img data-img="assets/star-petshop-desktop.png" alt="Star Petshop Desktop" loading="lazy" />
+      </div>
+      <div class="mockup-frame mockup-frame--mobile">
+        <img data-img="assets/star-petshop-mobile.png" alt="Star Petshop Mobile" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SHOWCASE 2 — SURABAYA DENTAL ============= -->
+<section class="showcase-section bg-dental">
+  <div class="max-w-[980px] w-full text-center mb-12">
+    <span class="tag tag-green mb-4 reveal">★ Web · Healthcare</span>
+    <h3 class="display-2 mb-4 reveal" style="transition-delay:.1s;">Surabaya Dental.</h3>
+    <p class="text-lg md:text-xl text-[#1a1a1a]/70 max-w-[600px] mx-auto reveal" style="transition-delay:.2s;">
+      Klinik gigi premium dengan booking system terintegrasi. Sage green
+      yang menenangkan, typography editorial yang membangun kepercayaan.
+    </p>
+  </div>
+  <div class="max-w-[1100px] w-full reveal" style="transition-delay:.3s;">
+    <div class="grid md:grid-cols-[1.7fr_1fr] gap-4 md:gap-6 items-stretch">
+      <div class="mockup-frame mockup-frame--desktop">
+        <img data-img="assets/surabaya-dental-desktop.png" alt="Surabaya Dental Desktop" loading="lazy" />
+      </div>
+      <div class="mockup-frame mockup-frame--mobile">
+        <img data-img="assets/surabaya-dental-mobile.png" alt="Surabaya Dental Mobile" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SHOWCASE 3 — GATTO FRESCO ============= -->
+<section class="showcase-section bg-gatto">
+  <div class="max-w-[980px] w-full text-center mb-12">
+    <span class="tag tag-yellow mb-4 reveal">★ Web · FMCG / Pet Care</span>
+    <h3 class="display-2 mb-4 reveal" style="transition-delay:.1s;">Gatto Fresco.</h3>
+    <p class="text-lg md:text-xl text-[#1a1a1a]/70 max-w-[600px] mx-auto reveal" style="transition-delay:.2s;">
+      Brand pet care apothecary dengan kesan luxury. Cream, gold accent,
+      dan layered product showcase yang elegan.
+    </p>
+  </div>
+  <div class="max-w-[1100px] w-full reveal" style="transition-delay:.3s;">
+    <div class="grid md:grid-cols-[1.7fr_1fr] gap-4 md:gap-6 items-stretch">
+      <div class="mockup-frame mockup-frame--desktop">
+        <img data-img="assets/gatto-fresco-desktop.png" alt="Gatto Fresco Desktop" loading="lazy" />
+      </div>
+      <div class="mockup-frame mockup-frame--mobile">
+        <img data-img="assets/gatto-fresco-mobile.png" alt="Gatto Fresco Mobile" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SHOWCASE 4 — CHARLES & ALEXANDRA ============= -->
+<section class="showcase-section bg-wedding">
+  <div class="max-w-[980px] w-full text-center mb-12">
+    <span class="tag mb-4 reveal" style="background:rgba(255,255,255,0.1); color:#fff;">★ Wedding Invitation</span>
+    <h3 class="display-2 mb-4 reveal" style="transition-delay:.1s;">Charles & Alexandra.</h3>
+    <p class="text-lg md:text-xl text-white/70 max-w-[600px] mx-auto reveal" style="transition-delay:.2s;">
+      Undangan digital romantic dengan hero video, script type yang anggun,
+      dan animated petal yang membawa nuansa pernikahan tepi laut.
+    </p>
+  </div>
+  <div class="max-w-[1100px] w-full reveal" style="transition-delay:.3s;">
+    <div class="grid md:grid-cols-[1.7fr_1fr] gap-4 md:gap-6 items-stretch">
+      <div class="mockup-frame mockup-frame--desktop">
+        <img data-img="assets/charles-alexandra-desktop.png" alt="Charles & Alexandra Desktop" loading="lazy" />
+      </div>
+      <div class="mockup-frame mockup-frame--mobile">
+        <img data-img="assets/charles-alexandra-mobile.png" alt="Charles & Alexandra Mobile" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= IG CTA ============= -->
+<section class="py-20 px-5 text-center">
+  <div class="max-w-[700px] mx-auto">
+    <p class="text-lg text-[#86868b] mb-3">Mau lihat lebih banyak?</p>
+    <h3 class="display-3 mb-6">
+      Portfolio terbaru kami<br/>selalu update di Instagram.
+    </h3>
+    <a href="https://instagram.com/vergil.creative" target="_blank" class="btn-primary">
+      @vergil.creative ↗
+    </a>
+  </div>
+</section>
+
+<!-- ============= PRICING ============= -->
+<section id="pricing" class="py-24 md:py-32 px-5 bg-[#FAFAFA]">
+  <div class="max-w-[1100px] mx-auto">
+    <div class="text-center mb-16">
+      <p class="eyebrow text-[#86868b] mb-4 reveal">Pricing</p>
+      <h2 class="display-2 mb-6 reveal" style="transition-delay:.1s;">
+        Harga jujur,<br/>tanpa biaya tersembunyi.
+      </h2>
+      <p class="text-lg text-[#86868b] max-w-[560px] mx-auto reveal" style="transition-delay:.2s;">
+        Pilih paket yang sesuai. Bayar setelah project selesai dan kamu approve. Tanpa DP.
+      </p>
+
+      <!-- Tab toggle -->
+      <div class="inline-flex bg-white rounded-full p-1 mt-8 reveal" style="transition-delay:.3s;">
+        <button data-tab="website" class="tab-btn active px-6 py-2 rounded-full text-sm font-medium transition">Website</button>
+        <button data-tab="wedding" class="tab-btn px-6 py-2 rounded-full text-sm font-medium transition">Wedding Invitation</button>
+      </div>
+    </div>
+
+    <!-- Tab content: Website -->
+    <div id="tab-website" class="tab-content grid md:grid-cols-3 gap-5">
+      <!-- Basic -->
+      <div class="price-card reveal">
+        <p class="text-sm text-[#86868b] mb-1">Basic</p>
+        <h3 class="display-4 mb-1">Landing Page</h3>
+        <div class="flex items-baseline gap-2 my-6">
+          <span class="text-4xl font-bold tabular">Rp 500K</span>
+        </div>
+        <p class="text-sm text-[#86868b] mb-6">Cocok untuk personal brand, single product, atau coming-soon page.</p>
+        <ul class="space-y-3 text-sm mb-8">
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> 1-3 section single page</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> Fully responsive</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> SEO basic</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> 3x revisi</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> 3-5 hari pengerjaan</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> Free maintenance 1 bulan</li>
+        </ul>
+        <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20tertarik%20paket%20Basic" target="_blank" class="block w-full text-center py-3 rounded-full border border-black/15 hover:border-black transition text-sm font-medium mt-auto">Pilih Paket</a>
+      </div>
+
+      <!-- Pro - Featured -->
+      <div class="price-card featured reveal" style="transition-delay:.1s;">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[var(--vc-yellow)] text-black px-3 py-1 rounded-full text-xs font-semibold">MOST POPULAR</span>
+        <p class="text-sm text-white/60 mb-1">Pro</p>
+        <h3 class="display-4 mb-1 text-white">Multi-page Site</h3>
+        <div class="flex items-baseline gap-2 my-6">
+          <span class="text-4xl font-bold tabular">Rp 750K</span>
+        </div>
+        <p class="text-sm text-white/60 mb-6">Untuk UMKM dan profesional yang butuh company profile lengkap.</p>
+        <ul class="space-y-3 text-sm mb-8">
+          <li class="flex gap-2"><span class="check">✓</span> 5-7 section multi-page</li>
+          <li class="flex gap-2"><span class="check">✓</span> Fully responsive</li>
+          <li class="flex gap-2"><span class="check">✓</span> SEO standard</li>
+          <li class="flex gap-2"><span class="check">✓</span> Basic animation</li>
+          <li class="flex gap-2"><span class="check">✓</span> 3x revisi</li>
+          <li class="flex gap-2"><span class="check">✓</span> 5-7 hari pengerjaan</li>
+          <li class="flex gap-2"><span class="check">✓</span> Free maintenance 1 bulan</li>
+        </ul>
+        <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20tertarik%20paket%20Pro" target="_blank" class="block w-full text-center py-3 rounded-full bg-white text-black hover:bg-white/90 transition text-sm font-medium mt-auto">Pilih Paket</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="price-card reveal" style="transition-delay:.2s;">
+        <p class="text-sm text-[#86868b] mb-1">Premium</p>
+        <h3 class="display-4 mb-1">Full Custom</h3>
+        <div class="flex items-baseline gap-2 my-6">
+          <span class="text-4xl font-bold tabular">Rp 1jt</span>
+        </div>
+        <p class="text-sm text-[#86868b] mb-6">Brand premium dengan kompleksitas tinggi dan animasi advanced.</p>
+        <ul class="space-y-3 text-sm mb-8">
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> Unlimited section</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> Fully responsive</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> SEO advanced</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> Advanced animation</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> CMS integration</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> 3x revisi</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> 7 hari pengerjaan</li>
+          <li class="flex gap-2"><span class="check text-[var(--vc-blue)]">✓</span> Free maintenance 1 bulan</li>
+        </ul>
+        <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20tertarik%20paket%20Premium" target="_blank" class="block w-full text-center py-3 rounded-full border border-black/15 hover:border-black transition text-sm font-medium mt-auto">Pilih Paket</a>
+      </div>
+    </div>
+
+    <!-- Tab content: Wedding -->
+    <div id="tab-wedding" class="tab-content hidden">
+      <div class="max-w-[760px] mx-auto bg-white rounded-3xl p-10 md:p-14 reveal">
+        <div class="text-center mb-8">
+          <span class="tag tag-green mb-4">💌 Wedding Invitation</span>
+          <h3 class="display-3 mb-2">Undangan Pernikahan Digital</h3>
+          <p class="text-2xl md:text-3xl font-bold tabular mt-4">Mulai Rp 600.000</p>
+          <p class="text-sm text-[#86868b] mt-2">Custom design sesuai konsep wedding kamu.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-3 text-sm mb-8">
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Custom tema & warna</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> RSVP konfirmasi kehadiran</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Galeri foto pre-wedding</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Live streaming embed</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Wedding gift / amplop digital</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Google Maps lokasi</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Background music</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Countdown timer</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Share link via WhatsApp</div>
+          <div class="flex gap-2"><span class="text-[var(--vc-green)]">✓</span> Free hosting 1 tahun</div>
+        </div>
+
+        <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20mau%20konsultasi%20undangan%20pernikahan" target="_blank" class="btn-primary w-full justify-center" style="background: var(--vc-green);">
+          Konsultasi Tema Pernikahan →
+        </a>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-[#86868b] mt-10 max-w-[600px] mx-auto">
+      💡 Pembayaran setelah project selesai · Transfer Bank & QRIS · Belum termasuk domain & hosting (kami bantu setup)
+    </p>
+  </div>
+</section>
+
+<!-- ============= PROSES ============= -->
+<section id="proses" class="py-28 md:py-36 px-5 bg-black text-white overflow-hidden">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-20">
+      <p class="eyebrow text-white/60 mb-4 reveal">Proses Kerja</p>
+      <h2 class="display-2 reveal" style="transition-delay:.1s;">
+        Lima langkah,<br/>tanpa drama.
+      </h2>
+    </div>
+
+    <div class="space-y-2 md:space-y-0">
+      <!-- Step 1 -->
+      <div class="grid md:grid-cols-[280px_1fr] gap-4 md:gap-12 items-start py-8 border-b border-white/10 reveal">
+        <div class="step-number text-[var(--vc-blue)]">01</div>
+        <div class="md:pt-6">
+          <h4 class="display-4 mb-3">Konsultasi Gratis</h4>
+          <p class="text-white/70 text-base md:text-lg max-w-[560px]">DM Instagram atau chat WhatsApp. Cerita kebutuhan, target market, dan ide kamu — kami dengarkan dengan serius.</p>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="grid md:grid-cols-[280px_1fr] gap-4 md:gap-12 items-start py-8 border-b border-white/10 reveal" style="transition-delay:.1s;">
+        <div class="step-number text-[var(--vc-green)]">02</div>
+        <div class="md:pt-6">
+          <h4 class="display-4 mb-3">Brief & Konsep</h4>
+          <p class="text-white/70 text-base md:text-lg max-w-[560px]">Kami susun proposal konsep desain berdasarkan brief — termasuk mood, color, dan struktur informasi.</p>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="grid md:grid-cols-[280px_1fr] gap-4 md:gap-12 items-start py-8 border-b border-white/10 reveal" style="transition-delay:.2s;">
+        <div class="step-number text-[var(--vc-yellow)]">03</div>
+        <div class="md:pt-6">
+          <h4 class="display-4 mb-3">Mockup & Revisi</h4>
+          <p class="text-white/70 text-base md:text-lg max-w-[560px]">Preview desain dikirim. Kamu boleh revisi hingga 3x — kami tidak menghitung perubahan kecil.</p>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="grid md:grid-cols-[280px_1fr] gap-4 md:gap-12 items-start py-8 border-b border-white/10 reveal" style="transition-delay:.3s;">
+        <div class="step-number text-[var(--vc-blue)]">04</div>
+        <div class="md:pt-6">
+          <h4 class="display-4 mb-3">Development</h4>
+          <p class="text-white/70 text-base md:text-lg max-w-[560px]">Setelah approval, desain dibangun jadi website yang berfungsi penuh — responsive, fast, SEO-ready.</p>
+        </div>
+      </div>
+      <!-- Step 5 -->
+      <div class="grid md:grid-cols-[280px_1fr] gap-4 md:gap-12 items-start py-8 reveal" style="transition-delay:.4s;">
+        <div class="step-number text-[var(--vc-green)]">05</div>
+        <div class="md:pt-6">
+          <h4 class="display-4 mb-3">Launch & Support</h4>
+          <p class="text-white/70 text-base md:text-lg max-w-[560px]">Website live. Kamu baru bayar di sini. Plus free maintenance & support 1 bulan setelah launch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TRUST BY NUMBERS ============= -->
+<section class="py-24 px-5 bg-[#FAFAFA]">
+  <div class="max-w-[1100px] mx-auto">
+    <div class="text-center mb-16">
+      <p class="eyebrow text-[#86868b] mb-4 reveal">Mengapa Vergil Creative</p>
+      <h2 class="display-2 reveal" style="transition-delay:.1s;">
+        Studio baru. Standar profesional.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
+      <div class="reveal">
+        <div class="text-6xl md:text-7xl font-bold text-gradient tabular mb-2">4+</div>
+        <p class="text-sm text-[#86868b]">Project Selesai</p>
+      </div>
+      <div class="reveal" style="transition-delay:.1s;">
+        <div class="text-6xl md:text-7xl font-bold text-gradient tabular mb-2">100%</div>
+        <p class="text-sm text-[#86868b]">Custom Design</p>
+      </div>
+      <div class="reveal" style="transition-delay:.2s;">
+        <div class="text-6xl md:text-7xl font-bold text-gradient tabular mb-2">3-7</div>
+        <p class="text-sm text-[#86868b]">Hari Pengerjaan</p>
+      </div>
+      <div class="reveal" style="transition-delay:.3s;">
+        <div class="text-6xl md:text-7xl font-bold text-gradient tabular mb-2">24/7</div>
+        <p class="text-sm text-[#86868b]">Support via WhatsApp</p>
+      </div>
+    </div>
+
+    <div class="mt-16 text-center reveal" style="transition-delay:.4s;">
+      <p class="text-lg text-[#86868b] mb-6 max-w-[560px] mx-auto">
+        Mau jadi klien yang testimoninya tampil di sini berikutnya?
+      </p>
+      <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20mau%20mulai%20project" target="_blank" class="btn-primary">
+        Mulai Project Pertamamu →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section id="faq" class="py-24 md:py-32 px-5">
+  <div class="max-w-[800px] mx-auto">
+    <div class="text-center mb-16">
+      <p class="eyebrow text-[#86868b] mb-4 reveal">FAQ</p>
+      <h2 class="display-2 reveal" style="transition-delay:.1s;">
+        Pertanyaan yang sering diajukan.
+      </h2>
+    </div>
+
+    <div class="space-y-0">
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Berapa lama proses pembuatan website?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          3-7 hari kerja tergantung paket. Basic 3-5 hari, Pro 5-7 hari, Premium 7 hari. Untuk wedding invitation: 5-7 hari kerja.
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Apakah bisa custom design sesuai keinginan?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          100% bisa. Semua paket kami custom design — tidak pakai template. Kamu kasih brief, kami kasih konsep yang sesuai brand kamu.
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Berapa kali revisi yang didapat?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          3x revisi free per paket di tahap mockup. Revisi tambahan dikenakan biaya minor.
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Bagaimana sistem pembayaran?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          Bayar setelah project selesai dan kamu approve. Mendukung Transfer Bank dan QRIS. Tanpa DP — kami percaya pada hasil kerja kami.
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Apakah dapat domain & hosting?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          Domain dan hosting tidak termasuk paket, tapi kami bantu setup dan rekomendasikan provider terbaik (mulai Rp 150rb/tahun).
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Bisa request undangan dengan tema spesifik?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          Tentu. Mau tema Javanese, modern minimalist, botanical, rustic, atau konsep unik lain — semua bisa dikustom sesuai vibe pernikahan kamu.
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Setelah website live, ada support tidak?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          Ya — free maintenance & support 1 bulan setelah launch. Untuk perpanjangan support, ada paket maintenance bulanan opsional.
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question">
+          <span class="text-lg md:text-xl font-medium">Saya di luar Surabaya, apakah bisa?</span>
+          <span class="faq-icon text-2xl font-light">+</span>
+        </div>
+        <div class="faq-answer text-[#86868b] leading-relaxed">
+          Bisa. Semua proses online (WhatsApp, Google Meet, email). Klien kami dari berbagai kota.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FINAL CTA ============= -->
+<section id="kontak" class="py-24 md:py-36 px-5 bg-black text-white text-center relative overflow-hidden">
+  <div class="absolute inset-0 opacity-20" style="background: radial-gradient(circle at 30% 30%, var(--vc-blue), transparent 50%), radial-gradient(circle at 70% 70%, var(--vc-green), transparent 50%), radial-gradient(circle at 50% 100%, var(--vc-yellow), transparent 50%);"></div>
+
+  <div class="relative max-w-[800px] mx-auto">
+    <p class="eyebrow text-white/60 mb-4 reveal">Ready to launch?</p>
+    <h2 class="display-1 mb-8 reveal" style="transition-delay:.1s;">
+      Mari mulai<br/>cerita digitalmu.
+    </h2>
+    <p class="text-xl text-white/70 mb-12 max-w-[520px] mx-auto reveal" style="transition-delay:.2s;">
+      Konsultasi gratis, tanpa komitmen. Diskusi ide kamu sekarang.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 reveal" style="transition-delay:.3s;">
+      <a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative,%20saya%20ingin%20konsultasi" target="_blank" class="btn-light">
+        Chat WhatsApp Sekarang
+      </a>
+      <a href="mailto:vergilcreative@gmail.com" class="text-white/80 hover:text-white transition text-sm font-medium inline-flex items-center gap-1 py-3">
+        Email kami <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="bg-[#f5f5f7] pt-16 pb-8 px-5 text-[#1d1d1f]">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-black/10">
+      <!-- Brand -->
+      <div>
+        <a href="#top" class="inline-flex items-center" aria-label="Vergil Creative">
+          <img data-img="assets/logo.png.png" alt="Vergil Creative" class="logo-img logo-img-footer" />
+          <span class="vc-logo text-2xl img-fallback" style="display:none;">
+            <span class="v">V</span><span class="c">C</span><span class="dot">.</span>
+          </span>
+        </a>
+        <p class="text-sm text-[#86868b] mt-3 leading-relaxed">
+          Web Designer & Wedding Invitation Specialist.<br/>
+          Crafted in Surabaya.
+        </p>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <p class="text-xs font-semibold mb-4">Navigasi</p>
+        <ul class="space-y-2 text-sm text-[#86868b]">
+          <li><a href="#layanan" class="hover:text-black transition">Layanan</a></li>
+          <li><a href="#portfolio" class="hover:text-black transition">Portfolio</a></li>
+          <li><a href="#pricing" class="hover:text-black transition">Pricing</a></li>
+          <li><a href="#proses" class="hover:text-black transition">Proses</a></li>
+          <li><a href="#faq" class="hover:text-black transition">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Layanan -->
+      <div>
+        <p class="text-xs font-semibold mb-4">Layanan</p>
+        <ul class="space-y-2 text-sm text-[#86868b]">
+          <li>Website Business</li>
+          <li>Wedding Invitation</li>
+          <li>Redesign & Maintenance</li>
+          <li>Konsultasi Digital</li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-xs font-semibold mb-4">Kontak</p>
+        <ul class="space-y-2 text-sm text-[#86868b]">
+          <li><a href="https://wa.me/6289506621424" target="_blank" class="hover:text-black transition">WA: 0895-0662-1424</a></li>
+          <li><a href="mailto:vergilcreative@gmail.com" class="hover:text-black transition">vergilcreative@gmail.com</a></li>
+          <li><a href="https://instagram.com/vergil.creative" target="_blank" class="hover:text-black transition">IG: @vergil.creative</a></li>
+          <li><a href="https://threads.net/@vergil.creative" target="_blank" class="hover:text-black transition">Threads: @vergil.creative</a></li>
+          <li class="pt-1">📍 Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-[#86868b]">
+      <p>© 2026 Vergil Creative. All rights reserved.</p>
+      <p>Made with <span class="text-[var(--vc-blue)]">●</span> <span class="text-[var(--vc-green)]">●</span> <span class="text-[var(--vc-yellow)]">●</span> in Surabaya.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============= FLOATING WA ============= -->
+<a href="https://wa.me/6289506621424?text=Halo%20Vergil%20Creative" target="_blank" class="floating-wa" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.7-1.5-3.8-3.4-.3-.5.3-.4.8-1.4.1-.2.1-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.7-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2 1.8.7 2.5.8 3.4.6.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.3-.4-.4z"/>
+    <path d="M20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4h.1c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.3-6.2-3.4-8.3zm-8.4 18.3c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.5-1.5-3.3-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9-.1 5.4-4.5 9.7-9.9 9.7z"/>
+  </svg>
+</a>
+
+<!-- ============= JS ============= -->
+<script>
+  // ===== SMART IMAGE RESOLVER =====
+  // Otomatis coba berbagai kemungkinan path supaya gambar tetap load
+  // dimanapun index.html ditaruh (di root, di public/, dll)
+  (function setupImages() {
+    const PATH_OPTIONS = [
+      'public/',      // index.html di root, asset di public/
+      './',           // index.html di public/ (sejajar asset)
+      '../public/',   // index.html di public/subfolder/
+      '../',          // index.html di subfolder lain
+      ''              // raw path
+    ];
+
+    function loadImage(imgEl) {
+      const filename = imgEl.dataset.img;
+      if (!filename) return;
+      let pathIdx = 0;
+
+      function tryPath() {
+        if (pathIdx >= PATH_OPTIONS.length) {
+          // Semua path gagal — sembunyikan img, tampilkan fallback (text logo)
+          imgEl.style.display = 'none';
+          const fallback = imgEl.nextElementSibling;
+          if (fallback && fallback.classList.contains('img-fallback')) {
+            fallback.style.display = 'inline-flex';
+          }
+          console.warn('Image tidak ditemukan:', filename, '— sudah coba semua path');
+          return;
+        }
+        imgEl.src = PATH_OPTIONS[pathIdx++] + filename;
+      }
+
+      imgEl.onerror = tryPath;
+      imgEl.onload = () => { imgEl.onerror = null; }; // sukses, stop fallback
+      tryPath();
+    }
+
+    document.querySelectorAll('img[data-img]').forEach(loadImage);
+  })();
+
+  // Sync tinggi frame mobile = tinggi frame desktop
+  function syncMockupHeights() {
+    document.querySelectorAll('.showcase-section').forEach(section => {
+      const desktop = section.querySelector('.mockup-frame--desktop');
+      const mobile = section.querySelector('.mockup-frame--mobile');
+      if (!desktop || !mobile) return;
+      mobile.style.height = '';
+      const h = desktop.getBoundingClientRect().height;
+      if (h > 0) mobile.style.height = h + 'px';
+    });
+  }
+  window.addEventListener('load', syncMockupHeights);
+  window.addEventListener('resize', syncMockupHeights);
+
+  // Sync setiap kali gambar desktop selesai load
+  document.querySelectorAll('.mockup-frame--desktop img').forEach(img => {
+    img.addEventListener('load', syncMockupHeights);
+  });
+
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 800);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      item.classList.toggle('active');
+    });
+  });
+
+  // Pricing tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  // Style active tab
+  function setActiveTab(activeTab) {
+    tabBtns.forEach(b => {
+      const isActive = b.dataset.tab === activeTab;
+      b.classList.toggle('active', isActive);
+      b.style.background = isActive ? '#000' : 'transparent';
+      b.style.color = isActive ? '#fff' : '#1d1d1f';
+    });
+    tabContents.forEach(c => c.classList.add('hidden'));
+    document.getElementById('tab-' + activeTab).classList.remove('hidden');
+  }
+  setActiveTab('website');
+  tabBtns.forEach(b => b.addEventListener('click', () => setActiveTab(b.dataset.tab)));
+</script>
+
+</body>
+</html>
