@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gatto Fresco — Pet Care Apothecary | PT. Anima Medika Sejahtera</title>
+<meta name="description" content="Shampo premium untuk kucing & anjing. Diformulasikan dengan standar apotek oleh PT. Anima Medika Sejahtera."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF6EF',
+        parchment: '#F2EADB',
+        ink: '#1E1A2E',
+        gold: '#B08D3E',
+        'gold-light': '#C9A961',
+        sage: '#7A8471',
+        purple: '#3D2954',
+        navy: '#1B2A4E',
+        burgundy: '#6B1F2B',
+      },
+      fontFamily: {
+        display: ['Cormorant Garamond', 'serif'],
+        cinzel: ['Cinzel', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --gold: #B08D3E;
+    --ink: #1E1A2E;
+    --cream: #FAF6EF;
+    --purple: #3D2954;
+    --navy: #1B2A4E;
+    --burgundy: #6B1F2B;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: #FAF6EF; color: #1E1A2E; }
+
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .font-cinzel  { font-family: 'Cinzel', serif; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Drop cap */
+  .drop-cap::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.2rem; font-weight: 700; line-height: .8;
+    float: left; margin-right: .08em; margin-top: .05em; color: var(--gold);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #F2EADB; }
+  ::-webkit-scrollbar-thumb { background: #B08D3E; border-radius: 3px; }
+
+  /* Navbar transition */
+  #navbar { transition: background .4s, box-shadow .4s, backdrop-filter .4s; }
+  #navbar.scrolled { background: rgba(250,246,239,.97); box-shadow: 0 1px 0 #B08D3E33; backdrop-filter: blur(8px); }
+
+  /* Gold divider */
+  .gold-divider { display:flex; align-items:center; gap:1rem; color:var(--gold); margin: 2rem 0; }
+  .gold-divider::before, .gold-divider::after { content:''; flex:1; height:1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+
+  /* Product card hover */
+  .product-card { transition: transform .25s ease, box-shadow .25s ease; cursor: pointer; }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(30,26,46,.12); }
+
+  /* Modal */
+  #modal { display:none; position:fixed; inset:0; z-index:100; align-items:center; justify-content:center; padding:1rem; }
+  #modal.open { display:flex; }
+  #modal-backdrop { position:absolute; inset:0; background:rgba(30,26,46,.72); backdrop-filter:blur(4px); }
+  #modal-box { position:relative; width:100%; max-width:760px; max-height:90vh; overflow-y:auto; background:#FAF6EF; animation: modalIn .3s ease; }
+  @keyframes modalIn { from { opacity:0; transform:scale(.96) translateY(16px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+  /* FAQ */
+  .faq-answer { max-height:0; overflow:hidden; transition: max-height .35s ease, padding .35s ease; }
+  .faq-answer.open { max-height:400px; }
+  .faq-chevron { transition: transform .25s; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+  /* Mobile drawer */
+  #mobile-drawer { max-height:0; overflow:hidden; transition: max-height .35s ease; }
+  #mobile-drawer.open { max-height:500px; }
+
+  /* Button pulse */
+  .btn-gold { background: #B08D3E; color: #FAF6EF; transition: opacity .2s, transform .2s, box-shadow .2s; }
+  .btn-gold:hover { opacity:.9; transform: scale(1.03); box-shadow: 0 8px 24px rgba(176,141,62,.35); }
+  .btn-outline-gold { border: 1px solid #B08D3E; color: #B08D3E; transition: background .2s, color .2s; }
+  .btn-outline-gold:hover { background: #B08D3E; color: #FAF6EF; }
+
+  /* Gallery & grooming image hover zoom */
+  .gallery-img, .grooming-img { transition: transform .8s cubic-bezier(.25,.46,.45,.94); }
+  .gallery-card:hover .gallery-img { transform: scale(1.07); }
+  .grooming-panel:hover .grooming-img { transform: scale(1.04); }
+
+  /* Stagger children reveal */
+  .stagger-1 { transition-delay: .05s; }
+  .stagger-2 { transition-delay: .15s; }
+  .stagger-3 { transition-delay: .25s; }
+
+  /* Scroll bounce */
+  @keyframes bounce-y { 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+  .bounce-y { animation: bounce-y 2s ease-in-out infinite; }
+
+  /* Hero italic */
+  .hero-title em { font-style:italic; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+    <a href="#beranda" class="flex flex-col leading-none">
+      <span class="font-cinzel font-semibold tracking-[.2em] text-base" style="color:#1E1A2E">GATTO FRESCO</span>
+      <span class="text-[10px] tracking-[.3em] uppercase" style="color:#B08D3E">Pet Care Apothecary</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#beranda" class="text-sm tracking-wide hover:text-[#B08D3E] transition-colors" style="color:#1E1A2E">Beranda</a></li>
+      <li><a href="#koleksi" class="text-sm tracking-wide hover:text-[#B08D3E] transition-colors" style="color:#1E1A2E">Koleksi</a></li>
+      <li><a href="#tentang" class="text-sm tracking-wide hover:text-[#B08D3E] transition-colors" style="color:#1E1A2E">Tentang Kami</a></li>
+      <li><a href="#kandungan" class="text-sm tracking-wide hover:text-[#B08D3E] transition-colors" style="color:#1E1A2E">Kandungan</a></li>
+      <li><a href="#faq" class="text-sm tracking-wide hover:text-[#B08D3E] transition-colors" style="color:#1E1A2E">Kontak</a></li>
+    </ul>
+    <a href="https://wa.me/6281234567890" target="_blank" class="btn-outline-gold hidden md:inline-flex items-center px-5 py-2 text-sm tracking-wide">Hubungi Kami</a>
+    <button id="hamburger" class="md:hidden p-2" aria-label="Menu">
+      <svg id="ham-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1E1A2E" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg id="close-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1E1A2E" stroke-width="2" class="hidden">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </nav>
+  <!-- Mobile drawer -->
+  <div id="mobile-drawer" style="background:rgba(250,246,239,.98); border-top:0px solid #B08D3E33">
+    <ul class="px-6 py-4 flex flex-col gap-4">
+      <li><a href="#beranda" class="text-sm block py-1 hover:text-[#B08D3E]" onclick="closeDrawer()">Beranda</a></li>
+      <li><a href="#koleksi" class="text-sm block py-1 hover:text-[#B08D3E]" onclick="closeDrawer()">Koleksi</a></li>
+      <li><a href="#tentang" class="text-sm block py-1 hover:text-[#B08D3E]" onclick="closeDrawer()">Tentang Kami</a></li>
+      <li><a href="#kandungan" class="text-sm block py-1 hover:text-[#B08D3E]" onclick="closeDrawer()">Kandungan</a></li>
+      <li><a href="#faq" class="text-sm block py-1 hover:text-[#B08D3E]" onclick="closeDrawer()">Kontak</a></li>
+      <li><a href="https://wa.me/6281234567890" target="_blank" class="btn-outline-gold inline-flex px-5 py-2 text-sm mt-1">WhatsApp</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="beranda" class="relative min-h-screen flex items-center overflow-hidden pt-16" style="background:linear-gradient(135deg,#FAF6EF 0%,#F2EADB 60%,#EDE0CC 100%)">
+  <!-- Vignette -->
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at center,transparent 40%,rgba(30,26,46,.07) 100%)"></div>
+  <!-- Corner ornaments -->
+  <svg class="absolute top-0 left-0 pointer-events-none" width="100" height="100" viewBox="0 0 80 80" fill="none">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+    <path d="M12 4 C12 8 8 12 4 12" stroke="#B08D3E" stroke-width=".8" fill="none"/>
+  </svg>
+  <svg class="absolute top-0 right-0 pointer-events-none" width="100" height="100" viewBox="0 0 80 80" fill="none" style="transform:scaleX(-1)">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+    <path d="M12 4 C12 8 8 12 4 12" stroke="#B08D3E" stroke-width=".8" fill="none"/>
+  </svg>
+  <svg class="absolute bottom-0 left-0 pointer-events-none" width="100" height="100" viewBox="0 0 80 80" fill="none" style="transform:scaleY(-1)">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+    <path d="M12 4 C12 8 8 12 4 12" stroke="#B08D3E" stroke-width=".8" fill="none"/>
+  </svg>
+  <svg class="absolute bottom-0 right-0 pointer-events-none" width="100" height="100" viewBox="0 0 80 80" fill="none" style="transform:scale(-1,-1)">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+    <path d="M12 4 C12 8 8 12 4 12" stroke="#B08D3E" stroke-width=".8" fill="none"/>
+  </svg>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full grid lg:grid-cols-2 gap-12 items-center py-20">
+    <!-- Text -->
+    <div class="reveal">
+      <p class="font-cinzel text-xs tracking-[.4em] mb-6 uppercase" style="color:#B08D3E">PT. Anima Medika Sejahtera</p>
+      <h1 class="font-display font-light leading-tight mb-6" style="color:#1E1A2E;font-size:clamp(2.2rem,5vw,4.5rem)">
+        Perawatan Premium<br>
+        <span class="font-semibold" style="font-style:normal">untuk Sahabat</span><br>
+        <em style="color:#B08D3E;font-style:italic">Berbulu Anda</em>
+      </h1>
+      <p class="text-base leading-relaxed mb-10 max-w-md" style="color:#5A5060">
+        Diformulasikan oleh PT. Anima Medika Sejahtera — merawat kucing & anjing kesayangan Anda dengan bahan pilihan terbaik berkualitas apotek.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#koleksi" class="btn-gold px-8 py-3 text-sm tracking-wide font-medium">Jelajahi Koleksi</a>
+        <a href="#tentang" class="btn-outline-gold px-8 py-3 text-sm tracking-wide font-medium">Pelajari Lebih Lanjut</a>
+      </div>
+      <div class="mt-12 flex gap-10">
+        <div><p class="font-display font-semibold text-2xl" style="color:#1E1A2E">3</p><p class="text-xs tracking-wide" style="color:#7A8471">Varian Formula</p></div>
+        <div><p class="font-display font-semibold text-2xl" style="color:#1E1A2E">250ml</p><p class="text-xs tracking-wide" style="color:#7A8471">Netto Per Botol</p></div>
+        <div><p class="font-display font-semibold text-2xl" style="color:#1E1A2E">100%</p><p class="text-xs tracking-wide" style="color:#7A8471">Apotek Grade</p></div>
+      </div>
+    </div>
+
+    <!-- Product mockup stack -->
+    <div class="reveal flex justify-center items-center" style="transition-delay:.2s">
+      <div class="relative w-72 h-96 lg:w-80 lg:h-[440px]">
+        <div class="absolute inset-0 rounded-full blur-3xl opacity-20" style="background:radial-gradient(circle,#B08D3E,#3D2954)"></div>
+        <!-- Back bottles -->
+        <div class="absolute left-0 top-8 w-44 h-64 rounded-lg shadow-xl overflow-hidden flex flex-col items-center justify-center opacity-50" style="background:linear-gradient(135deg,#6B1F2B,#9B2D3B)">
+          <span class="font-cinzel text-white text-[9px] tracking-widest text-center px-4">ANTI KUTU<br>& TUNGAU</span>
+        </div>
+        <div class="absolute right-0 top-4 w-44 h-64 rounded-lg shadow-xl overflow-hidden flex flex-col items-center justify-center opacity-50" style="background:linear-gradient(135deg,#1B2A4E,#2A4080)">
+          <span class="font-cinzel text-white text-[9px] tracking-widest text-center px-4">SHAMPO<br>& CONDITIONER</span>
+        </div>
+        <!-- Front center -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-0 w-48 h-72 rounded-lg shadow-2xl overflow-hidden z-10 flex flex-col items-center justify-center gap-3" style="background:linear-gradient(135deg,#3D2954,#6B3FA0)">
+          <div class="w-14 h-14 rounded-full border-2 flex items-center justify-center text-2xl" style="border-color:rgba(176,141,62,.6)">🐾</div>
+          <span class="font-cinzel text-white text-[9px] tracking-[.2em] text-center px-4">GATTO FRESCO</span>
+          <span class="text-white text-[8px] tracking-widest opacity-70 text-center px-3">ANTI JAMUR & BAKTERI</span>
+          <div class="w-10 h-px" style="background:rgba(176,141,62,.6)"></div>
+          <span class="text-white text-[8px] opacity-40">250 ml</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 bounce-y">
+    <div class="w-px h-8" style="background:linear-gradient(to bottom,transparent,#B08D3E)"></div>
+    <div class="w-1 h-1 rounded-full" style="background:#B08D3E"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PHILOSOPHY ═══════════════════════════ -->
+<section class="py-20 px-6 lg:px-12" style="background:#F2EADB">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-divider"><span>❖</span></div>
+    <div class="grid md:grid-cols-3 gap-10 my-12">
+      <div class="reveal stagger-1 flex flex-col items-center text-center gap-4">
+        <span class="text-4xl">🌿</span>
+        <h3 class="font-display font-semibold text-xl" style="color:#1E1A2E">Formula Alami</h3>
+        <p class="text-sm leading-relaxed" style="color:#5A5060">Bahan pilihan yang aman untuk kulit sensitif kucing dan anjing, tanpa bahan keras yang merusak.</p>
+      </div>
+      <div class="reveal stagger-2 flex flex-col items-center text-center gap-4">
+        <span class="text-4xl">🐾</span>
+        <h3 class="font-display font-semibold text-xl" style="color:#1E1A2E">Untuk Kucing & Anjing</h3>
+        <p class="text-sm leading-relaxed" style="color:#5A5060">Satu formula premium yang diformulasikan untuk kebutuhan kedua sahabat berbulu Anda.</p>
+      </div>
+      <div class="reveal stagger-3 flex flex-col items-center text-center gap-4">
+        <span class="text-4xl">✦</span>
+        <h3 class="font-display font-semibold text-xl" style="color:#1E1A2E">Standar Apotek</h3>
+        <p class="text-sm leading-relaxed" style="color:#5A5060">Diproduksi dengan kontrol kualitas farmasi ketat oleh PT. Anima Medika Sejahtera.</p>
+      </div>
+    </div>
+    <div class="gold-divider"><span>❖</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PET GALLERY ═══════════════════════════ -->
+<section class="py-24 overflow-hidden" style="background:#1E1A2E">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-3" style="color:#B08D3E">Sahabat Berbulu</p>
+      <h2 class="font-display font-light" style="color:#FAF6EF;font-size:clamp(2rem,4vw,3.5rem)">
+        Kucing &amp; Anjing <em style="font-style:italic;color:#C9A961">Kesayangan</em>
+      </h2>
+      <p class="text-sm mt-4 max-w-md mx-auto" style="color:#6A5A7A">Setiap sahabat berbulu berhak tampil terbaik. Gatto Fresco hadir untuk merawat kecantikan dan kesehatan mereka.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+
+      <!-- 1. Kucing Portrait -->
+      <div class="reveal stagger-1 relative overflow-hidden gallery-card" style="border:1px solid rgba(176,141,62,.25)">
+        <div class="relative" style="height:420px">
+          <img
+            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&h=700&q=85"
+            alt="Kucing Persia berbulu indah"
+            class="gallery-img absolute inset-0 w-full h-full object-cover"
+            loading="lazy" decoding="async"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#3D2954,#1E1A2E)';this.style.display='none'">
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top,rgba(30,26,46,.88) 0%,rgba(30,26,46,.04) 55%,transparent 100%)"></div>
+          <svg class="absolute top-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute top-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleX(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleY(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scale(-1,-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <p class="font-cinzel text-[9px] tracking-[.4em] uppercase mb-2" style="color:#B08D3E">✦ Kucing</p>
+            <p class="font-display text-lg font-light leading-tight" style="color:#FAF6EF">Bulu Lembut<br>&amp; Berkilau</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Anjing Portrait -->
+      <div class="reveal stagger-2 relative overflow-hidden gallery-card" style="border:1px solid rgba(176,141,62,.25)">
+        <div class="relative" style="height:420px">
+          <img
+            src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=500&h=700&q=85"
+            alt="Anjing Golden Retriever"
+            class="gallery-img absolute inset-0 w-full h-full object-cover"
+            loading="lazy" decoding="async"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#1B2A4E,#1E1A2E)';this.style.display='none'">
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top,rgba(30,26,46,.88) 0%,rgba(30,26,46,.04) 55%,transparent 100%)"></div>
+          <svg class="absolute top-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute top-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleX(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleY(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scale(-1,-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <p class="font-cinzel text-[9px] tracking-[.4em] uppercase mb-2" style="color:#B08D3E">✦ Anjing</p>
+            <p class="font-display text-lg font-light leading-tight" style="color:#FAF6EF">Cerah &amp;<br>Penuh Vitalitas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Kucing Dikeramasi -->
+      <div class="reveal stagger-3 relative overflow-hidden gallery-card" style="border:1px solid rgba(176,141,62,.25)">
+        <div class="relative" style="height:420px">
+          <img
+            src="https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=500&h=700&q=85"
+            alt="Kucing sedang dimandikan dan dirawat"
+            class="gallery-img absolute inset-0 w-full h-full object-cover"
+            loading="lazy" decoding="async"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#3D2954,#6B1F2B)';this.style.display='none'">
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top,rgba(30,26,46,.88) 0%,rgba(30,26,46,.04) 55%,transparent 100%)"></div>
+          <svg class="absolute top-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute top-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleX(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleY(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scale(-1,-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <p class="font-cinzel text-[9px] tracking-[.4em] uppercase mb-2" style="color:#B08D3E">✦ Grooming Kucing</p>
+            <p class="font-display text-lg font-light leading-tight" style="color:#FAF6EF">Ritual Mandi<br>Sempurna</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Anjing Dikeramasi -->
+      <div class="reveal relative overflow-hidden gallery-card" style="border:1px solid rgba(176,141,62,.25)">
+        <div class="relative" style="height:420px">
+          <img
+            src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&h=700&q=85"
+            alt="Anjing sedang dimandikan dan dirawat"
+            class="gallery-img absolute inset-0 w-full h-full object-cover"
+            loading="lazy" decoding="async"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#6B1F2B,#1E1A2E)';this.style.display='none'">
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top,rgba(30,26,46,.88) 0%,rgba(30,26,46,.04) 55%,transparent 100%)"></div>
+          <svg class="absolute top-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute top-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleX(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 left-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scaleY(-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <svg class="absolute bottom-4 right-4 pointer-events-none" width="22" height="22" viewBox="0 0 22 22" fill="none" style="transform:scale(-1,-1)"><path d="M2 11 L2 2 L11 2" stroke="#B08D3E" stroke-width=".9" stroke-linecap="round"/></svg>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <p class="font-cinzel text-[9px] tracking-[.4em] uppercase mb-2" style="color:#B08D3E">✦ Grooming Anjing</p>
+            <p class="font-display text-lg font-light leading-tight" style="color:#FAF6EF">Bersih, Wangi<br>&amp; Bahagia</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="gold-divider mt-12"><span>❖</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PRODUCTS ═══════════════════════════ -->
+<section id="koleksi" class="py-24 px-6 lg:px-12" style="background:#FAF6EF">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-3" style="color:#B08D3E">Three Signature Formulas</p>
+      <h2 class="font-display font-semibold" style="color:#1E1A2E;font-size:clamp(2rem,4vw,3.5rem)">Koleksi Gatto Fresco</h2>
+      <div class="gold-divider max-w-xs mx-auto mt-4"><span>❖</span></div>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <!-- Card 1: Anti Jamur -->
+      <div class="product-card reveal stagger-1 relative flex flex-col items-center p-8" style="background:#FAF6EF;border:1px solid #3D295433" onclick="openModal('anti-jamur')">
+        <svg class="absolute inset-0 pointer-events-none w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+          <path d="M5 25 L5 5 L25 5" stroke="#3D2954" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="5" cy="5" r="1.5" fill="#3D2954"/>
+          <path d="M75 5 L95 5 L95 25" stroke="#3D2954" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="95" cy="5" r="1.5" fill="#3D2954"/>
+          <path d="M5 75 L5 95 L25 95" stroke="#3D2954" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="5" cy="95" r="1.5" fill="#3D2954"/>
+          <path d="M95 75 L95 95 L75 95" stroke="#3D2954" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="95" cy="95" r="1.5" fill="#3D2954"/>
+        </svg>
+        <span class="font-cinzel text-[9px] tracking-[.3em] uppercase mb-6 px-3 py-1 border" style="color:#3D2954;border-color:#3D295444">Antifungal · Antibacterial</span>
+        <div class="w-36 h-52 mb-6 rounded-lg flex flex-col items-center justify-center gap-3" style="background:linear-gradient(160deg,#3D295422,#3D295444)">
+          <div class="w-12 h-12 rounded-full border-2 flex items-center justify-center text-xl" style="border-color:#3D295466">🐾</div>
+          <span class="font-cinzel text-[8px] tracking-[.2em] text-center px-3" style="color:#3D2954">GATTO FRESCO</span>
+          <span class="text-[7px] tracking-wider text-center px-4 opacity-70" style="color:#3D2954">ANTI JAMUR & BAKTERI</span>
+          <div class="w-8 h-px" style="background:#3D295466"></div>
+          <span class="text-[7px] opacity-40" style="color:#3D2954">250 ml</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl text-center mb-2" style="color:#1E1A2E">Anti Jamur & Bakteri</h3>
+        <p class="text-xs leading-relaxed text-center mb-6 px-2" style="color:#5A5060">Mengatasi infeksi jamur dan bakteri pada kulit hewan peliharaan dengan formula apotek pilihan.</p>
+        <div class="flex gap-4 mb-6">
+          <span class="text-[10px]" style="color:#7A8471">250 ml</span>
+          <span style="color:#B08D3E">·</span>
+          <span class="text-[10px]" style="color:#7A8471">Kucing & Anjing</span>
+        </div>
+        <button class="text-xs tracking-widest uppercase pb-px border-b" style="color:#B08D3E;border-color:#B08D3E">Lihat Detail</button>
+      </div>
+
+      <!-- Card 2: 2in1 -->
+      <div class="product-card reveal stagger-2 relative flex flex-col items-center p-8" style="background:#FAF6EF;border:1px solid #1B2A4E33" onclick="openModal('2in1')">
+        <svg class="absolute inset-0 pointer-events-none w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+          <path d="M5 25 L5 5 L25 5" stroke="#1B2A4E" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="5" cy="5" r="1.5" fill="#1B2A4E"/>
+          <path d="M75 5 L95 5 L95 25" stroke="#1B2A4E" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="95" cy="5" r="1.5" fill="#1B2A4E"/>
+          <path d="M5 75 L5 95 L25 95" stroke="#1B2A4E" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="5" cy="95" r="1.5" fill="#1B2A4E"/>
+          <path d="M95 75 L95 95 L75 95" stroke="#1B2A4E" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="95" cy="95" r="1.5" fill="#1B2A4E"/>
+        </svg>
+        <span class="font-cinzel text-[9px] tracking-[.3em] uppercase mb-6 px-3 py-1 border" style="color:#1B2A4E;border-color:#1B2A4E44">2-in-1 · Shine &amp; Soft</span>
+        <div class="w-36 h-52 mb-6 rounded-lg flex flex-col items-center justify-center gap-3" style="background:linear-gradient(160deg,#1B2A4E22,#C9A96144)">
+          <div class="w-12 h-12 rounded-full border-2 flex items-center justify-center text-xl" style="border-color:#1B2A4E66">🐾</div>
+          <span class="font-cinzel text-[8px] tracking-[.2em] text-center px-3" style="color:#1B2A4E">GATTO FRESCO</span>
+          <span class="text-[7px] tracking-wider text-center px-4 opacity-70" style="color:#1B2A4E">SHAMPO & CONDITIONER</span>
+          <div class="w-8 h-px" style="background:#1B2A4E66"></div>
+          <span class="text-[7px] opacity-40" style="color:#1B2A4E">250 ml</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl text-center mb-2" style="color:#1E1A2E">Shampo & Conditioner 2 in 1</h3>
+        <p class="text-xs leading-relaxed text-center mb-6 px-2" style="color:#5A5060">Membersihkan sekaligus melembutkan bulu dalam satu langkah praktis dengan formula mewah.</p>
+        <div class="flex gap-4 mb-6">
+          <span class="text-[10px]" style="color:#7A8471">250 ml</span>
+          <span style="color:#B08D3E">·</span>
+          <span class="text-[10px]" style="color:#7A8471">Kucing & Anjing</span>
+        </div>
+        <button class="text-xs tracking-widest uppercase pb-px border-b" style="color:#B08D3E;border-color:#B08D3E">Lihat Detail</button>
+      </div>
+
+      <!-- Card 3: Anti Kutu -->
+      <div class="product-card reveal stagger-3 relative flex flex-col items-center p-8" style="background:#FAF6EF;border:1px solid #6B1F2B33" onclick="openModal('anti-kutu')">
+        <svg class="absolute inset-0 pointer-events-none w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+          <path d="M5 25 L5 5 L25 5" stroke="#6B1F2B" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="5" cy="5" r="1.5" fill="#6B1F2B"/>
+          <path d="M75 5 L95 5 L95 25" stroke="#6B1F2B" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="95" cy="5" r="1.5" fill="#6B1F2B"/>
+          <path d="M5 75 L5 95 L25 95" stroke="#6B1F2B" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="5" cy="95" r="1.5" fill="#6B1F2B"/>
+          <path d="M95 75 L95 95 L75 95" stroke="#6B1F2B" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="95" cy="95" r="1.5" fill="#6B1F2B"/>
+        </svg>
+        <span class="font-cinzel text-[9px] tracking-[.3em] uppercase mb-6 px-3 py-1 border" style="color:#6B1F2B;border-color:#6B1F2B44">Anti-Flea · Anti-Mite</span>
+        <div class="w-36 h-52 mb-6 rounded-lg flex flex-col items-center justify-center gap-3" style="background:linear-gradient(160deg,#6B1F2B22,#6B1F2B44)">
+          <div class="w-12 h-12 rounded-full border-2 flex items-center justify-center text-xl" style="border-color:#6B1F2B66">🐾</div>
+          <span class="font-cinzel text-[8px] tracking-[.2em] text-center px-3" style="color:#6B1F2B">GATTO FRESCO</span>
+          <span class="text-[7px] tracking-wider text-center px-4 opacity-70" style="color:#6B1F2B">ANTI KUTU & TUNGAU</span>
+          <div class="w-8 h-px" style="background:#6B1F2B66"></div>
+          <span class="text-[7px] opacity-40" style="color:#6B1F2B">250 ml</span>
+        </div>
+        <h3 class="font-display font-semibold text-xl text-center mb-2" style="color:#1E1A2E">Anti Kutu & Tungau</h3>
+        <p class="text-xs leading-relaxed text-center mb-6 px-2" style="color:#5A5060">Membasmi kutu dan tungau secara efektif dengan formula farmasi yang aman untuk kulit sensitif.</p>
+        <div class="flex gap-4 mb-6">
+          <span class="text-[10px]" style="color:#7A8471">250 ml</span>
+          <span style="color:#B08D3E">·</span>
+          <span class="text-[10px]" style="color:#7A8471">Kucing & Anjing</span>
+        </div>
+        <button class="text-xs tracking-widest uppercase pb-px border-b" style="color:#B08D3E;border-color:#B08D3E">Lihat Detail</button>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="reveal">
+      <div class="gold-divider"><span>✦</span></div>
+      <h3 class="font-display font-semibold text-xl text-center mb-6 mt-4" style="color:#1E1A2E">Panduan Pemilihan Produk</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr style="border-bottom:1px solid #B08D3E44">
+              <th class="text-left py-3 px-4 font-cinzel text-xs tracking-widest" style="color:#B08D3E">Kondisi Hewan</th>
+              <th class="text-center py-3 px-4 font-cinzel text-xs tracking-widest" style="color:#3D2954">Anti Jamur</th>
+              <th class="text-center py-3 px-4 font-cinzel text-xs tracking-widest" style="color:#1B2A4E">2 in 1</th>
+              <th class="text-center py-3 px-4 font-cinzel text-xs tracking-widest" style="color:#6B1F2B">Anti Kutu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #B08D3E22;background:#FAF6EF"><td class="py-3 px-4" style="color:#1E1A2E">Perawatan rutin bulu</td><td class="text-center font-semibold" style="color:#3D2954">—</td><td class="text-center font-semibold" style="color:#1B2A4E">✦</td><td class="text-center font-semibold" style="color:#6B1F2B">—</td></tr>
+            <tr style="border-bottom:1px solid #B08D3E22;background:#F2EADB"><td class="py-3 px-4" style="color:#1E1A2E">Bulu kusam & tidak lembut</td><td class="text-center font-semibold" style="color:#3D2954">—</td><td class="text-center font-semibold" style="color:#1B2A4E">✦</td><td class="text-center font-semibold" style="color:#6B1F2B">—</td></tr>
+            <tr style="border-bottom:1px solid #B08D3E22;background:#FAF6EF"><td class="py-3 px-4" style="color:#1E1A2E">Jamur / kulit bersisik</td><td class="text-center font-semibold" style="color:#3D2954">✦</td><td class="text-center font-semibold" style="color:#1B2A4E">—</td><td class="text-center font-semibold" style="color:#6B1F2B">—</td></tr>
+            <tr style="border-bottom:1px solid #B08D3E22;background:#F2EADB"><td class="py-3 px-4" style="color:#1E1A2E">Infeksi bakteri kulit</td><td class="text-center font-semibold" style="color:#3D2954">✦</td><td class="text-center font-semibold" style="color:#1B2A4E">—</td><td class="text-center font-semibold" style="color:#6B1F2B">—</td></tr>
+            <tr style="border-bottom:1px solid #B08D3E22;background:#FAF6EF"><td class="py-3 px-4" style="color:#1E1A2E">Kutu & tungau aktif</td><td class="text-center font-semibold" style="color:#3D2954">—</td><td class="text-center font-semibold" style="color:#1B2A4E">—</td><td class="text-center font-semibold" style="color:#6B1F2B">✦</td></tr>
+            <tr style="border-bottom:1px solid #B08D3E22;background:#F2EADB"><td class="py-3 px-4" style="color:#1E1A2E">Gatal akibat parasit</td><td class="text-center font-semibold" style="color:#3D2954">—</td><td class="text-center font-semibold" style="color:#1B2A4E">—</td><td class="text-center font-semibold" style="color:#6B1F2B">✦</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gold-divider"><span>✦</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ GROOMING SHOWCASE ═══════════════════════════ -->
+<section class="overflow-hidden" style="background:#1E1A2E">
+  <div class="grid lg:grid-cols-2">
+
+    <!-- Panel Kiri: Kucing Dikeramasi -->
+    <div class="reveal relative overflow-hidden grooming-panel" style="min-height:580px">
+      <img
+        src="https://images.unsplash.com/photo-1518882174711-1de40238921b?auto=format&fit=crop&w=900&h=800&q=90"
+        alt="Kucing sedang dimandikan dengan Gatto Fresco"
+        class="grooming-img absolute inset-0 w-full h-full object-cover"
+        loading="lazy" decoding="async"
+        onerror="this.parentElement.style.background='linear-gradient(135deg,#3D2954 0%,#1E1A2E 100%)';this.style.display='none'">
+      <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(61,41,84,.84) 0%,rgba(30,26,46,.55) 100%)"></div>
+      <!-- Corner ornaments -->
+      <svg class="absolute top-6 left-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <svg class="absolute top-6 right-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none" style="transform:scaleX(-1)">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <svg class="absolute bottom-6 left-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none" style="transform:scaleY(-1)">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <svg class="absolute bottom-6 right-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none" style="transform:scale(-1,-1)">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <!-- Content overlay -->
+      <div class="absolute inset-0 flex flex-col justify-center px-10 lg:px-16 py-16">
+        <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-5" style="color:#C9A961">✦ Ritual Perawatan · Kucing</p>
+        <h2 class="font-display font-light leading-tight mb-6" style="color:#FAF6EF;font-size:clamp(2rem,3.5vw,3rem)">
+          Mandi Bersih,<br>
+          <em style="font-style:italic;color:#C9A961">Bulu Sempurna</em>
+        </h2>
+        <p class="text-sm leading-relaxed mb-8 max-w-sm" style="color:rgba(255,255,255,.72)">
+          Formula Gatto Fresco membersihkan secara menyeluruh, menghilangkan jamur &amp; bakteri, sambil menjaga kelembapan alami kulit kucing kesayangan Anda.
+        </p>
+        <div class="flex items-center gap-4 mb-8">
+          <div class="h-px w-12" style="background:#B08D3E"></div>
+          <span class="font-cinzel text-[10px] tracking-[.3em] uppercase" style="color:#B08D3E">Gatto Fresco</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 text-[10px] tracking-widest font-cinzel uppercase" style="border:1px solid rgba(176,141,62,.45);color:rgba(255,255,255,.75)">Anti Jamur</span>
+          <span class="px-3 py-1 text-[10px] tracking-widest font-cinzel uppercase" style="border:1px solid rgba(176,141,62,.45);color:rgba(255,255,255,.75)">Anti Bakteri</span>
+          <span class="px-3 py-1 text-[10px] tracking-widest font-cinzel uppercase" style="border:1px solid rgba(176,141,62,.45);color:rgba(255,255,255,.75)">Lembut di Kulit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Kanan: Anjing Dikeramasi -->
+    <div class="reveal relative overflow-hidden grooming-panel" style="min-height:580px;transition-delay:.18s">
+      <img
+        src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&h=800&q=90"
+        alt="Anjing sedang dimandikan dengan Gatto Fresco"
+        class="grooming-img absolute inset-0 w-full h-full object-cover"
+        loading="lazy" decoding="async"
+        onerror="this.parentElement.style.background='linear-gradient(135deg,#1B2A4E 0%,#1E1A2E 100%)';this.style.display='none'">
+      <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(27,42,78,.84) 0%,rgba(30,26,46,.55) 100%)"></div>
+      <!-- Corner ornaments -->
+      <svg class="absolute top-6 left-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <svg class="absolute top-6 right-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none" style="transform:scaleX(-1)">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <svg class="absolute bottom-6 left-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none" style="transform:scaleY(-1)">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <svg class="absolute bottom-6 right-6 pointer-events-none" width="36" height="36" viewBox="0 0 36 36" fill="none" style="transform:scale(-1,-1)">
+        <path d="M2 18 L2 2 L18 2" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B08D3E"/>
+      </svg>
+      <!-- Content overlay -->
+      <div class="absolute inset-0 flex flex-col justify-center px-10 lg:px-16 py-16">
+        <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-5" style="color:#C9A961">✦ Ritual Perawatan · Anjing</p>
+        <h2 class="font-display font-light leading-tight mb-6" style="color:#FAF6EF;font-size:clamp(2rem,3.5vw,3rem)">
+          Bersih Menyeluruh,<br>
+          <em style="font-style:italic;color:#C9A961">Sehat Sempurna</em>
+        </h2>
+        <p class="text-sm leading-relaxed mb-8 max-w-sm" style="color:rgba(255,255,255,.72)">
+          Dari ujung hidung hingga ekor — Gatto Fresco membasmi kutu, tungau &amp; parasit, menghadirkan bulu yang bersih, lembut, dan berkilau alami.
+        </p>
+        <div class="flex items-center gap-4 mb-8">
+          <div class="h-px w-12" style="background:#B08D3E"></div>
+          <span class="font-cinzel text-[10px] tracking-[.3em] uppercase" style="color:#B08D3E">Gatto Fresco</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 text-[10px] tracking-widest font-cinzel uppercase" style="border:1px solid rgba(176,141,62,.45);color:rgba(255,255,255,.75)">Anti Kutu</span>
+          <span class="px-3 py-1 text-[10px] tracking-widest font-cinzel uppercase" style="border:1px solid rgba(176,141,62,.45);color:rgba(255,255,255,.75)">Anti Tungau</span>
+          <span class="px-3 py-1 text-[10px] tracking-widest font-cinzel uppercase" style="border:1px solid rgba(176,141,62,.45);color:rgba(255,255,255,.75)">Bulu Berkilau</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+<section id="tentang" class="py-24 px-6 lg:px-12" style="background:#F2EADB">
+  <div class="max-w-6xl mx-auto">
+    <div class="gold-divider"><span>❖</span></div>
+    <div class="grid lg:grid-cols-2 gap-16 items-center py-8">
+      <div class="reveal">
+        <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-4" style="color:#B08D3E">Tentang Kami</p>
+        <h2 class="font-display font-semibold leading-tight mb-8" style="color:#1E1A2E;font-size:clamp(1.8rem,3.5vw,3rem)">PT. Anima Medika Sejahtera</h2>
+        <p class="text-base leading-relaxed mb-6 drop-cap" style="color:#3A3446">Berdiri dengan dedikasi penuh terhadap kesehatan hewan peliharaan, PT. Anima Medika Sejahtera hadir sebagai produsen produk perawatan hewan yang menggabungkan standar apotek dengan kehangatan cinta terhadap binatang.</p>
+        <p class="text-base leading-relaxed mb-6" style="color:#5A5060">Kami percaya bahwa setiap kucing dan anjing berhak mendapatkan perawatan terbaik. Gatto Fresco lahir dari komitmen kami untuk menghadirkan produk yang tidak hanya efektif secara ilmiah, tetapi juga lembut dan aman bagi sahabat berbulu kesayangan Anda.</p>
+        <p class="text-base leading-relaxed mb-8" style="color:#5A5060">Setiap formula dikembangkan melalui penelitian mendalam dan diuji dengan standar kualitas farmasi tertinggi, memastikan produk yang sampai ke tangan Anda adalah yang terbaik.</p>
+        <blockquote class="border-l-2 pl-6 py-2 my-8" style="border-color:#B08D3E">
+          <p class="font-display text-xl font-light leading-relaxed" style="color:#1E1A2E;font-style:italic">&ldquo;Every pet deserves apothecary-grade care.&rdquo;</p>
+          <cite class="font-cinzel text-xs tracking-widest not-italic mt-2 block" style="color:#B08D3E">— PT. Anima Medika Sejahtera</cite>
+        </blockquote>
+        <div class="flex gap-10 mt-8">
+          <div><p class="font-display font-semibold text-3xl" style="color:#B08D3E">10+</p><p class="text-xs tracking-wide mt-1" style="color:#7A8471">Tahun Pengalaman</p></div>
+          <div><p class="font-display font-semibold text-3xl" style="color:#B08D3E">3</p><p class="text-xs tracking-wide mt-1" style="color:#7A8471">Formula Premium</p></div>
+          <div><p class="font-display font-semibold text-3xl" style="color:#B08D3E">1000+</p><p class="text-xs tracking-wide mt-1" style="color:#7A8471">Pelanggan Puas</p></div>
+        </div>
+      </div>
+      <div class="reveal flex items-center justify-center" style="transition-delay:.2s">
+        <div class="relative w-72 h-72">
+          <svg viewBox="0 0 320 320" class="w-full h-full" fill="none">
+            <rect x="20" y="20" width="280" height="280" stroke="#B08D3E" stroke-width="1" stroke-dasharray="4 4"/>
+            <rect x="30" y="30" width="260" height="260" stroke="#B08D3E" stroke-width=".5" opacity=".5"/>
+            <circle cx="20" cy="20" r="4" fill="#B08D3E"/><circle cx="300" cy="20" r="4" fill="#B08D3E"/>
+            <circle cx="20" cy="300" r="4" fill="#B08D3E"/><circle cx="300" cy="300" r="4" fill="#B08D3E"/>
+            <g opacity=".3" stroke="#B08D3E" stroke-width="1" fill="none">
+              <path d="M160 60 Q180 80 160 100 Q140 80 160 60Z"/>
+              <path d="M160 60 L160 100"/>
+              <path d="M160 220 Q180 240 160 260 Q140 240 160 220Z"/>
+              <path d="M160 220 L160 260"/>
+            </g>
+            <circle cx="160" cy="160" r="60" stroke="#B08D3E" stroke-width="1" opacity=".4"/>
+            <circle cx="160" cy="160" r="50" stroke="#B08D3E" stroke-width=".5" stroke-dasharray="3 3" opacity=".3"/>
+            <text x="160" y="150" text-anchor="middle" font-family="Cinzel" font-size="11" fill="#B08D3E" letter-spacing="4" opacity=".8">GATTO</text>
+            <text x="160" y="168" text-anchor="middle" font-family="Cinzel" font-size="11" fill="#B08D3E" letter-spacing="4" opacity=".8">FRESCO</text>
+            <text x="160" y="185" text-anchor="middle" font-family="Georgia" font-size="8" fill="#B08D3E" opacity=".5" font-style="italic">since 2014</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="gold-divider"><span>❖</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ INGREDIENTS ═══════════════════════════ -->
+<section id="kandungan" class="py-24 px-6 lg:px-12" style="background:#FAF6EF">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-3" style="color:#B08D3E">Formula Pilihan</p>
+      <h2 class="font-display font-semibold" style="color:#1E1A2E;font-size:clamp(1.8rem,3.5vw,3rem)">Bahan Aktif Unggulan</h2>
+      <div class="gold-divider max-w-xs mx-auto mt-4"><span>✦</span></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal stagger-1 p-6 border" style="border-color:#B08D3E33;background:#F2EADB"><div class="text-3xl mb-4">🌿</div><h3 class="font-display font-semibold text-lg mb-2" style="color:#1E1A2E">Cypermethrin</h3><div class="w-8 h-px mb-3" style="background:#B08D3E"></div><p class="text-sm leading-relaxed" style="color:#5A5060">Insektisida aktif efektif membasmi kutu, tungau, dan parasit eksternal.</p></div>
+      <div class="reveal stagger-2 p-6 border" style="border-color:#B08D3E33;background:#F2EADB"><div class="text-3xl mb-4">💧</div><h3 class="font-display font-semibold text-lg mb-2" style="color:#1E1A2E">Glycerin</h3><div class="w-8 h-px mb-3" style="background:#B08D3E"></div><p class="text-sm leading-relaxed" style="color:#5A5060">Humektan alami yang menjaga kelembapan dan elastisitas kulit hewan.</p></div>
+      <div class="reveal stagger-3 p-6 border" style="border-color:#B08D3E33;background:#F2EADB"><div class="text-3xl mb-4">✨</div><h3 class="font-display font-semibold text-lg mb-2" style="color:#1E1A2E">Sodium Laureth Sulfate</h3><div class="w-8 h-px mb-3" style="background:#B08D3E"></div><p class="text-sm leading-relaxed" style="color:#5A5060">Surfaktan gentle untuk pembersihan menyeluruh tanpa iritasi.</p></div>
+      <div class="reveal stagger-1 p-6 border" style="border-color:#B08D3E33;background:#F2EADB"><div class="text-3xl mb-4">🌱</div><h3 class="font-display font-semibold text-lg mb-2" style="color:#1E1A2E">Aloe Vera Extract</h3><div class="w-8 h-px mb-3" style="background:#B08D3E"></div><p class="text-sm leading-relaxed" style="color:#5A5060">Ekstrak lidah buaya yang menenangkan dan melindungi kulit sensitif.</p></div>
+      <div class="reveal stagger-2 p-6 border" style="border-color:#B08D3E33;background:#F2EADB"><div class="text-3xl mb-4">⚗️</div><h3 class="font-display font-semibold text-lg mb-2" style="color:#1E1A2E">Asam Salisilat</h3><div class="w-8 h-px mb-3" style="background:#B08D3E"></div><p class="text-sm leading-relaxed" style="color:#5A5060">Bahan antijamur alami yang melawan infeksi dermatofita secara efektif.</p></div>
+      <div class="reveal stagger-3 p-6 border" style="border-color:#B08D3E33;background:#F2EADB"><div class="text-3xl mb-4">🌟</div><h3 class="font-display font-semibold text-lg mb-2" style="color:#1E1A2E">Panthenol</h3><div class="w-8 h-px mb-3" style="background:#B08D3E"></div><p class="text-sm leading-relaxed" style="color:#5A5060">Provitamin B5 untuk bulu lebih lembut, sehat, dan berkilau alami.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
+<section class="py-24 px-6 lg:px-12" style="background:#F2EADB">
+  <div class="max-w-6xl mx-auto">
+    <div class="gold-divider"><span>❖</span></div>
+    <div class="text-center my-12 reveal">
+      <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-3" style="color:#B08D3E">Testimoni</p>
+      <h2 class="font-display font-semibold" style="color:#1E1A2E;font-size:clamp(1.8rem,3.5vw,3rem)">Kata Mereka</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal stagger-1 p-8 relative" style="background:#FAF6EF;border:1px solid #B08D3E22">
+        <span class="font-display absolute top-4 left-6 text-6xl leading-none select-none" style="color:#B08D3E22">❝</span>
+        <p class="text-sm leading-relaxed mb-6 relative z-10 pt-4" style="color:#5A5060">Kucing saya yang tadinya gatal-gatal akibat jamur, dalam 2 minggu pemakaian Gatto Fresco Anti Jamur sudah pulih total. Benar-benar seperti apotek — efektif tapi lembut.</p>
+        <div class="h-px mb-4" style="background:#B08D3E33"></div>
+        <p class="font-semibold text-sm" style="color:#1E1A2E">Ratna Dewi</p>
+        <p class="text-xs tracking-wide mt-1" style="color:#7A8471">Pemilik Kucing Persia</p>
+      </div>
+      <div class="reveal stagger-2 p-8 relative" style="background:#FAF6EF;border:1px solid #B08D3E22">
+        <span class="font-display absolute top-4 left-6 text-6xl leading-none select-none" style="color:#B08D3E22">❝</span>
+        <p class="text-sm leading-relaxed mb-6 relative z-10 pt-4" style="color:#5A5060">Bulu anjing saya jadi jauh lebih soft dan berkilau setelah rutin pakai Shampo & Conditioner 2 in 1. Hemat waktu juga karena cukup satu produk!</p>
+        <div class="h-px mb-4" style="background:#B08D3E33"></div>
+        <p class="font-semibold text-sm" style="color:#1E1A2E">Budi Santoso</p>
+        <p class="text-xs tracking-wide mt-1" style="color:#7A8471">Pemilik Golden Retriever</p>
+      </div>
+      <div class="reveal stagger-3 p-8 relative" style="background:#FAF6EF;border:1px solid #B08D3E22">
+        <span class="font-display absolute top-4 left-6 text-6xl leading-none select-none" style="color:#B08D3E22">❝</span>
+        <p class="text-sm leading-relaxed mb-6 relative z-10 pt-4" style="color:#5A5060">Sudah coba berbagai merk anti kutu tapi selalu balik. Setelah pakai Gatto Fresco Anti Kutu & Tungau, masalah tuntas. Sekarang jadi produk wajib di rumah.</p>
+        <div class="h-px mb-4" style="background:#B08D3E33"></div>
+        <p class="font-semibold text-sm" style="color:#1E1A2E">Siti Nurhaliza</p>
+        <p class="text-xs tracking-wide mt-1" style="color:#7A8471">Pemilik Kucing & Anjing</p>
+      </div>
+    </div>
+    <div class="gold-divider mt-12"><span>❖</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FAQ ═══════════════════════════ -->
+<section id="faq" class="py-24 px-6 lg:px-12" style="background:#FAF6EF">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-3" style="color:#B08D3E">FAQ</p>
+      <h2 class="font-display font-semibold" style="color:#1E1A2E;font-size:clamp(1.8rem,3.5vw,3rem)">Pertanyaan Umum</h2>
+      <div class="gold-divider max-w-xs mx-auto mt-4"><span>✦</span></div>
+    </div>
+    <div class="space-y-2" id="faq-container">
+      <div class="faq-item reveal" style="border:1px solid #B08D3E33">
+        <button class="w-full flex items-center justify-between px-6 py-4 text-left" onclick="toggleFaq(this)">
+          <span class="font-display font-medium text-base pr-4" style="color:#1E1A2E">Apakah aman untuk anak kucing atau anak anjing?</span>
+          <svg class="faq-chevron w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#B08D3E" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer px-6" style="border-top:0px solid #B08D3E22">
+          <p class="text-sm leading-relaxed pb-5 pt-4" style="color:#5A5060;border-top:1px solid #B08D3E22">Untuk Gatto Fresco Shampo Anti Jamur & Bakteri dan 2-in-1, aman digunakan pada hewan di atas 12 minggu. Untuk Anti Kutu & Tungau yang mengandung Cypermethrin, sarankan penggunaan pada hewan di atas 12 minggu dengan pengawasan.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal stagger-1" style="border:1px solid #B08D3E33">
+        <button class="w-full flex items-center justify-between px-6 py-4 text-left" onclick="toggleFaq(this)">
+          <span class="font-display font-medium text-base pr-4" style="color:#1E1A2E">Seberapa sering harus digunakan?</span>
+          <svg class="faq-chevron w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#B08D3E" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-sm leading-relaxed pb-5 pt-4" style="color:#5A5060;border-top:1px solid #B08D3E22">Untuk perawatan rutin, disarankan 1–2 kali seminggu. Untuk kondisi seperti infeksi jamur atau kutu aktif, bisa hingga 3 kali seminggu sesuai anjuran dokter hewan.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal stagger-2" style="border:1px solid #B08D3E33">
+        <button class="w-full flex items-center justify-between px-6 py-4 text-left" onclick="toggleFaq(this)">
+          <span class="font-display font-medium text-base pr-4" style="color:#1E1A2E">Apakah bisa digunakan untuk hewan dengan kulit sensitif?</span>
+          <svg class="faq-chevron w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#B08D3E" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-sm leading-relaxed pb-5 pt-4" style="color:#5A5060;border-top:1px solid #B08D3E22">Ya, formula Gatto Fresco dirancang aman untuk kulit sensitif. Kandungan Glycerin dan Aloe Vera Extract membantu menjaga kelembapan kulit. Lakukan uji coba kecil di area kulit lebih dulu sebelum penggunaan menyeluruh.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal stagger-3" style="border:1px solid #B08D3E33">
+        <button class="w-full flex items-center justify-between px-6 py-4 text-left" onclick="toggleFaq(this)">
+          <span class="font-display font-medium text-base pr-4" style="color:#1E1A2E">Di mana bisa membeli produk Gatto Fresco?</span>
+          <svg class="faq-chevron w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#B08D3E" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-sm leading-relaxed pb-5 pt-4" style="color:#5A5060;border-top:1px solid #B08D3E22">Produk tersedia di apotek hewan, pet shop terpercaya, dan distributor resmi PT. Anima Medika Sejahtera. Hubungi kami melalui WhatsApp untuk informasi stok dan pembelian.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" style="border:1px solid #B08D3E33">
+        <button class="w-full flex items-center justify-between px-6 py-4 text-left" onclick="toggleFaq(this)">
+          <span class="font-display font-medium text-base pr-4" style="color:#1E1A2E">Bagaimana cara menyimpan produk yang benar?</span>
+          <svg class="faq-chevron w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#B08D3E" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-sm leading-relaxed pb-5 pt-4" style="color:#5A5060;border-top:1px solid #B08D3E22">Simpan di tempat sejuk dan kering, jauh dari sinar matahari langsung. Suhu ideal di bawah 30°C. Pastikan tutup tertutup rapat setelah digunakan. Jauhkan dari jangkauan anak-anak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CTA BANNER ═══════════════════════════ -->
+<section class="relative py-24 px-6 lg:px-12 overflow-hidden" style="background:linear-gradient(135deg,#3D2954 0%,#1B2A4E 60%,#1E1A2E 100%)">
+  <!-- Corner ornaments -->
+  <svg class="absolute top-0 left-0 pointer-events-none" width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+  </svg>
+  <svg class="absolute top-0 right-0 pointer-events-none" width="80" height="80" viewBox="0 0 80 80" fill="none" style="transform:scaleX(-1)">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+  </svg>
+  <svg class="absolute bottom-0 left-0 pointer-events-none" width="80" height="80" viewBox="0 0 80 80" fill="none" style="transform:scaleY(-1)">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+  </svg>
+  <svg class="absolute bottom-0 right-0 pointer-events-none" width="80" height="80" viewBox="0 0 80 80" fill="none" style="transform:scale(-1,-1)">
+    <path d="M4 40 L4 4 L40 4" stroke="#B08D3E" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="4" cy="4" r="2" fill="#B08D3E"/>
+  </svg>
+  <div class="relative z-10 max-w-3xl mx-auto text-center reveal">
+    <p class="font-cinzel text-xs tracking-[.4em] uppercase mb-4" style="color:#B08D3E">Mulai Sekarang</p>
+    <h2 class="font-display font-semibold leading-tight mb-6" style="color:#FAF6EF;font-size:clamp(2rem,4vw,3.5rem)">
+      Mulai Perawatan Premium<br>
+      <span class="font-light" style="font-style:italic;color:#C9A961">Hari Ini</span>
+    </h2>
+    <p class="text-base mb-10 leading-relaxed" style="color:#B8A8C8">Hubungi kami untuk informasi produk, harga, dan cara pembelian. Tim kami siap membantu Anda menemukan formula yang tepat untuk sahabat berbulu kesayangan Anda.</p>
+    <a href="https://wa.me/6281234567890" target="_blank" class="btn-gold inline-flex items-center gap-3 px-10 py-4 text-sm font-medium tracking-widest uppercase">
+      Hubungi via WhatsApp
+    </a>
+    <p class="text-xs mt-8 tracking-widest italic" style="color:#7A6488">Kocok sebelum digunakan ✦</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer style="background:#1E1A2E">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div>
+        <p class="font-cinzel font-semibold tracking-[.2em] text-base mb-1" style="color:#FAF6EF">GATTO FRESCO</p>
+        <p class="text-[10px] tracking-[.3em] uppercase mb-4" style="color:#B08D3E">Pet Care Apothecary</p>
+        <p class="text-xs leading-relaxed mb-4" style="color:#8A7A9A">Produk perawatan hewan peliharaan premium dengan standar kualitas apotek.</p>
+        <p class="text-xs leading-relaxed" style="color:#6A5A7A">PT. Anima Medika Sejahtera<br>Indonesia</p>
+      </div>
+      <div>
+        <p class="font-cinzel text-[10px] tracking-[.3em] uppercase mb-4" style="color:#B08D3E">Navigasi</p>
+        <ul class="space-y-2">
+          <li><a href="#beranda" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Beranda</a></li>
+          <li><a href="#koleksi" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Koleksi</a></li>
+          <li><a href="#tentang" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Tentang Kami</a></li>
+          <li><a href="#kandungan" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Kandungan</a></li>
+          <li><a href="#faq" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-cinzel text-[10px] tracking-[.3em] uppercase mb-4" style="color:#B08D3E">Produk</p>
+        <ul class="space-y-2">
+          <li><a href="#koleksi" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Anti Jamur & Bakteri</a></li>
+          <li><a href="#koleksi" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Shampo & Conditioner 2 in 1</a></li>
+          <li><a href="#koleksi" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">Anti Kutu & Tungau</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-cinzel text-[10px] tracking-[.3em] uppercase mb-4" style="color:#B08D3E">Kontak</p>
+        <ul class="space-y-3">
+          <li><a href="https://wa.me/6281234567890" target="_blank" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">WhatsApp</a></li>
+          <li><a href="mailto:info@animamedika.co.id" class="text-xs hover:text-[#B08D3E] transition-colors" style="color:#8A7A9A">info@animamedika.co.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="h-px mb-6" style="background:linear-gradient(to right,transparent,#B08D3E44,transparent)"></div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-xs" style="color:#4A3A5A">© 2025 PT. Anima Medika Sejahtera. Hak cipta dilindungi.</p>
+      <p class="text-xs italic tracking-widest" style="color:#4A3A5A">Kocok sebelum digunakan ✦</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ PRODUCT MODAL ═══════════════════════════ -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="modal-backdrop" onclick="closeModal()"></div>
+  <div id="modal-box">
+    <button onclick="closeModal()" class="absolute top-4 right-4 z-10 p-2 hover:opacity-60 transition-opacity" aria-label="Tutup" style="color:#1E1A2E">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="grid md:grid-cols-2">
+      <div id="modal-visual" class="flex flex-col items-center justify-center p-12 min-h-72"></div>
+      <div id="modal-content" class="p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const products = {
+  'anti-jamur': {
+    id: 'anti-jamur',
+    shortName: 'Anti Jamur & Bakteri',
+    tag: 'Antifungal · Antibacterial',
+    color: '#3D2954',
+    longDescription: 'Diformulasikan khusus untuk mengatasi masalah infeksi jamur dan bakteri yang umum terjadi pada kulit kucing dan anjing. Mengandung bahan aktif antifungal yang bekerja efektif sambil menjaga kelembapan alami kulit.',
+    howToUse: ['Basahi seluruh tubuh hewan dengan air bersih','Aplikasikan Gatto Fresco secukupnya, pijat lembut ke seluruh tubuh','Diamkan selama 3–5 menit agar bahan aktif bekerja','Bilas hingga bersih dengan air mengalir','Keringkan dengan handuk lembut'],
+    mainIngredients: [{name:'Asam Salisilat',benefit:'Antijamur alami yang efektif melawan dermatofita'},{name:'Zinc Pyrithione',benefit:'Antibakteri spektrum luas untuk kulit sehat'},{name:'Glycerin',benefit:'Melembapkan dan menjaga barrier kulit'},{name:'Aloe Vera Extract',benefit:'Menenangkan kulit yang iritasi dan meradang'}],
+    composition: 'Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Zinc Pyrithione, Salicylic Acid, Aloe Barbadensis Leaf Extract, Sodium Chloride, Citric Acid, Parfum, Methylisothiazolinone.',
+    warnings: ['Hindari kontak dengan mata. Jika terkena, bilas segera dengan air bersih.','Hanya untuk penggunaan luar. Jauhkan dari jangkauan anak-anak.','Hentikan jika terjadi iritasi. Konsultasikan dengan dokter hewan.','Simpan di tempat sejuk dan kering.']
+  },
+  '2in1': {
+    id: '2in1',
+    shortName: 'Shampo & Conditioner 2 in 1',
+    tag: '2-in-1 · Shine & Soft',
+    color: '#1B2A4E',
+    longDescription: 'Inovasi dua-dalam-satu yang menggabungkan kekuatan pembersih dengan kelembutan kondisioner premium. Bulu tampak lebih berkilau, halus, dan mudah diatur setelah setiap pemakaian.',
+    howToUse: ['Kocok botol sebelum digunakan','Basahi bulu hewan secara merata dengan air hangat','Tuangkan shampoo ke telapak tangan, aplikasikan ke tubuh hewan','Pijat lembut selama 2–3 menit untuk hasil kondisioner maksimal','Bilas bersih dan keringkan'],
+    mainIngredients: [{name:'Hydrolyzed Keratin',benefit:'Memperkuat dan memperhalus struktur bulu'},{name:'Argan Oil',benefit:'Menutrisi bulu agar berkilau dan tidak kusut'},{name:'Panthenol (Vitamin B5)',benefit:'Kondisioner alami untuk bulu yang lebih lembut'},{name:'Sodium Laureth Sulfate',benefit:'Pembersih gentle yang tidak merusak lapisan bulu'}],
+    composition: 'Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Hydrolyzed Keratin, Argania Spinosa Kernel Oil, Panthenol, Glycerin, Dimethicone, Sodium Chloride, Parfum, Citric Acid, Benzyl Alcohol.',
+    warnings: ['Hindari kontak dengan mata.','Jauhkan dari jangkauan anak-anak.','Untuk hewan peliharaan di atas 12 minggu.','Simpan di bawah 30°C.']
+  },
+  'anti-kutu': {
+    id: 'anti-kutu',
+    shortName: 'Anti Kutu & Tungau',
+    tag: 'Anti-Flea · Anti-Mite',
+    color: '#6B1F2B',
+    longDescription: 'Formula bertenaga tinggi yang secara efektif membasmi kutu, tungau, dan parasit eksternal lainnya. Diformulasikan aman untuk digunakan rutin sekaligus menjaga kulit tetap sehat.',
+    howToUse: ['Basahi bulu hewan secara menyeluruh dengan air','Aplikasikan shampoo mulai dari leher ke seluruh tubuh','Hindari area mata dan mulut','Diamkan 5 menit agar formula anti-parasit bekerja optimal','Bilas bersih dan ulangi jika infestasi parah'],
+    mainIngredients: [{name:'Cypermethrin',benefit:'Insektisida efektif membasmi kutu dan tungau'},{name:'Eucalyptus Oil',benefit:'Pengusir alami serangga dan parasit'},{name:'Sodium Chloride',benefit:'Membantu mengatur osmosis dan kebersihan kulit'},{name:'Glycerin',benefit:'Mencegah kulit kering akibat bahan aktif insektisida'}],
+    composition: 'Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Cypermethrin 0.05%, Eucalyptus Globulus Leaf Oil, Glycerin, Sodium Chloride, Citric Acid, Parfum, Methylisothiazolinone.',
+    warnings: ['PERHATIAN: Mengandung insektisida. Jangan digunakan pada hewan di bawah 12 minggu.','Hindari kontak dengan mata, hidung, dan mulut hewan.','Cuci tangan setelah pemakaian.','Hentikan jika ada reaksi alergi dan hubungi dokter hewan.','Simpan jauh dari jangkauan anak-anak.']
+  }
+};
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(id) {
+  const p = products[id];
+  if (!p) return;
+  document.getElementById('modal-visual').innerHTML = `
+    <div class="w-40 h-56 rounded-lg flex flex-col items-center justify-center gap-4" style="background:linear-gradient(160deg,${p.color}33,${p.color}66)">
+      <div class="w-16 h-16 rounded-full border-2 flex items-center justify-center text-2xl" style="border-color:${p.color}88">🐾</div>
+      <span class="font-cinzel text-[9px] tracking-[.2em] text-center px-4" style="color:${p.color}">GATTO FRESCO</span>
+      <span class="text-[8px] tracking-wider text-center px-4 opacity-70 font-medium" style="color:${p.color}">${p.shortName.toUpperCase()}</span>
+      <div class="w-10 h-px" style="background:${p.color}66"></div>
+      <span class="text-[8px] opacity-40" style="color:${p.color}">250 ml · Netto</span>
+    </div>
+    <span class="font-cinzel text-[9px] tracking-[.3em] uppercase mt-6 px-3 py-1 border" style="color:${p.color};border-color:${p.color}44">${p.tag}</span>
+  `;
+  document.getElementById('modal-visual').style.background = `linear-gradient(160deg,${p.color}15,${p.color}30)`;
+
+  document.getElementById('modal-content').innerHTML = `
+    <p class="font-cinzel text-xs tracking-widest uppercase mb-2" style="color:#B08D3E">Gatto Fresco</p>
+    <h2 id="modal-title" class="font-display font-semibold text-2xl leading-tight mb-4" style="color:#1E1A2E">${p.shortName}</h2>
+    <p class="text-sm leading-relaxed mb-6" style="color:#5A5060">${p.longDescription}</p>
+    <h4 class="font-display font-semibold text-base mb-3" style="color:#1E1A2E">Cara Pakai</h4>
+    <ol class="space-y-2 mb-6">${p.howToUse.map((s,i)=>`<li class="flex gap-3 text-sm" style="color:#5A5060"><span class="font-display font-semibold text-base shrink-0 w-5" style="color:#B08D3E">${i+1}.</span>${s}</li>`).join('')}</ol>
+    <h4 class="font-display font-semibold text-base mb-3" style="color:#1E1A2E">Bahan Utama</h4>
+    <ul class="space-y-2 mb-6">${p.mainIngredients.map(ing=>`<li class="flex gap-2 text-sm" style="color:#5A5060"><span style="color:#B08D3E">✦</span><span><strong style="color:#1E1A2E">${ing.name}</strong> — ${ing.benefit}</span></li>`).join('')}</ul>
+    <h4 class="font-display font-semibold text-base mb-2" style="color:#1E1A2E">Komposisi</h4>
+    <p class="text-xs leading-relaxed mb-6" style="color:#7A8471">${p.composition}</p>
+    <div class="p-4 border rounded-sm" style="border-color:#B08D3E44;background:#F2EADB">
+      <div class="flex items-center gap-2 mb-2">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#B08D3E" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="font-cinzel text-[10px] tracking-widest uppercase" style="color:#B08D3E">Perhatian</span>
+      </div>
+      <ul class="space-y-1">${p.warnings.map(w=>`<li class="text-xs leading-relaxed" style="color:#5A5060">• ${w}</li>`).join('')}</ul>
+    </div>
+    <p class="text-[10px] tracking-widest mt-4 text-center italic" style="color:#7A8471">Kocok sebelum digunakan ✦</p>
+  `;
+  const modal = document.getElementById('modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── NAVBAR SCROLL ─────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── HAMBURGER ─────────────────────────────────────────────────
+let drawerOpen = false;
+document.getElementById('hamburger').addEventListener('click', () => {
+  drawerOpen = !drawerOpen;
+  document.getElementById('mobile-drawer').classList.toggle('open', drawerOpen);
+  document.getElementById('ham-icon').classList.toggle('hidden', drawerOpen);
+  document.getElementById('close-icon').classList.toggle('hidden', !drawerOpen);
+});
+function closeDrawer() {
+  drawerOpen = false;
+  document.getElementById('mobile-drawer').classList.remove('open');
+  document.getElementById('ham-icon').classList.remove('hidden');
+  document.getElementById('close-icon').classList.add('hidden');
+}
+
+// ── FAQ ACCORDION ─────────────────────────────────────────────
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-answer').classList.remove('open');
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.classList.add('open');
+  }
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+<script>
+function scrollToSection(sectionId, delay) {
+    setTimeout(function() {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }, delay);
+}
+
+window.onload = function() {
+    scrollToSection('beranda', 1000);
+    scrollToSection('koleksi', 3000);
+    scrollToSection('tentang', 5000);
+    scrollToSection('kandungan', 7000);
+    scrollToSection('faq', 9000);
+    scrollToSection('kontak', 11000);
+    scrollToSection('beranda', 13000);
+};
+</script>
+</body>
+</html>
